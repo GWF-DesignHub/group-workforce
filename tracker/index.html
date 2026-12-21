@@ -196,7 +196,7 @@ function coStats(c){const one=c.items.length===1&&c.items[0].st==="No status rec
     else if(a.length===1&&a[0].st==="Partially received")s="Partially received";else if(r===0&&!a.some(i=>i.st==="Partially received"))s="Pending";else s="Partial";
     return {w,s,txt:s==="Partial"?`Partial ${r}/${a.length}`:s==="Pending"?"Not received":s};});
   return {R,A:ap.length,pct:ap.length?Math.round(R/ap.length*100):0,wss};}
-function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit?"":"disabled";
+function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit||canTeam?"":"disabled";
   if(b.ex)return `<div class="co"><div class="rb"><span class="gi" style="--c:#8a8494">${I("building")}</span><span class="nm"><b>${esc(b.name)}</b><span>Excluded from scope</span></span></div></div>`;
   const ap=BIT.filter(x=>b[x[0]]!=="Not needed"),ok=ap.filter(x=>b[x[0]]==="Received").length,n=ap.length,pct=n?Math.round(ok/n*100):0;
   return `<div class="co it ${o?"open":""}" data-k="${k}"><button class="rb" aria-expanded="${o}"><span class="ring" style="--p:${pct}"><b>${ok}/${n}</b></span>
@@ -218,7 +218,7 @@ function taskItem(t){const pts=t.pts||[],dn=pts.filter(p=>p.done).length,k=t.id,
       ${pts.map((p,j)=>`<div class="ptr"><label class="${p.done?"y":""}"><input type="checkbox" data-t="${k}" data-p="${j}" ${p.done?"checked":""} ${tdis}><span>${esc(p.t)}</span>${p.due?`<small>${esc(p.due)}</small>`:""}</label>${canEdit?`<button class="xb" data-rmp="${k}:${j}" aria-label="Remove detail">×</button>`:""}</div>`).join("")}</div>`:""}
     ${canEdit?`<div class="adp"><input class="fld" id="np-${k}" placeholder="Add a detail"><button class="btn ghost" data-adp="${k}">Add</button></div><div style="margin-top:12px"><button class="btn red" data-del="${k}">Delete task</button></div>`:""}
    </div></div>`;}
-function coItem(c,ci){const s=coStats(c),k="c"+ci,o=open.has(k),dis=canEdit?"":"disabled";
+function coItem(c,ci){const s=coStats(c),k="c"+ci,o=open.has(k),dis=canEdit||canTeam?"":"disabled";
   if(s.none)return `<div class="co"><div class="rb"><span class="gi" style="--c:#8a8494">${I("building")}</span><span class="nm"><b>${esc(c.name)}</b><span>No status recorded</span></span></div></div>`;
   return `<div class="co it ${o?"open":""}" data-k="${k}"><button class="rb" aria-expanded="${o}"><span class="ring" style="--p:${s.pct}"><b>${s.pct}%</b></span>
    <span class="nm"><b>${esc(c.name)}</b><span>${s.R} of ${s.A} items received</span><span class="ws6" aria-hidden="true">${s.wss.map(x=>`<i style="--c:${C[x.s]}"></i>`).join("")}</span></span>${I("chev","i chev")}</button>
@@ -285,7 +285,9 @@ scr.addEventListener("click",e=>{
   const rb=e.target.closest(".it>.rb");if(rb&&!rb.hasAttribute("data-nx")){const it=rb.parentElement,k=it.dataset.k;open.has(k)?open.delete(k):open.add(k);it.classList.toggle("open");rb.setAttribute("aria-expanded",open.has(k));}
 });
 function apply(el){
-  if(!canEdit){if(!canTeam||!el.dataset.t)return;const tt=S.tasks.find(x=>x.id===el.dataset.t);if(!tt)return;OPS.push(el.dataset.p!==undefined?{id:tt.id,pt:tt.pts[+el.dataset.p].t,v:el.checked}:{id:tt.id,f:"st",v:el.value});}
+  if(!canEdit&&canTeam&&el.dataset.c){const c=S.cos[+el.dataset.c];OPS.push(el.dataset.i!==undefined?{co:c.name,ws:c.items[+el.dataset.i].ws,it:c.items[+el.dataset.i].item,v:el.value}:{co:c.name,f:el.dataset.f,v:el.value.trim()});}
+  else if(!canEdit&&canTeam&&el.dataset.b){const b=S.bud[+el.dataset.b];OPS.push({bu:b.name,f:el.dataset.f,v:el.dataset.f==="note"?el.value.trim():el.value});}
+  else if(!canEdit){if(!canTeam||!el.dataset.t)return;const tt=S.tasks.find(x=>x.id===el.dataset.t);if(!tt)return;OPS.push(el.dataset.p!==undefined?{id:tt.id,pt:tt.pts[+el.dataset.p].t,v:el.checked}:{id:tt.id,f:"st",v:el.value});}
   if(el.dataset.t){const t=S.tasks.find(x=>x.id===el.dataset.t);if(!t)return;
     if(el.dataset.p!==undefined){t.pts[+el.dataset.p].done=el.checked;}else{t[el.dataset.f]=el.value.trim();}}
   else if(el.dataset.c){const c=S.cos[+el.dataset.c];if(el.dataset.i!==undefined)c.items[+el.dataset.i].st=el.value;else c[el.dataset.f]=el.value.trim();}
@@ -317,7 +319,9 @@ async function unlock(k){if(k)localStorage.setItem(KEY,k.trim());
 async function teamSave(){if(saving||!OPS.length){dirty=false;draw();return;}saving=true;draw();
   try{const g=await gh("GET",null,S.tk);if(!g.ok){toast(g.status===401||g.status===403?"Team editing is off. Ask the Group Workforce team":"Not saved. Try again");saving=false;draw();return;}
     const j=await g.json(),L=await openBox(JSON.parse(b64d(j.content)));
-    OPS.forEach(o=>{const t=L.tasks.find(x=>x.id===o.id);if(!t)return;if(o.pt!==undefined){const p=(t.pts||[]).find(x=>x.t===o.pt);if(p)p.done=o.v;}else t[o.f]=o.v;});
+    OPS.forEach(o=>{if(o.co){const c=L.cos.find(x=>x.name===o.co);if(!c)return;if(o.ws!==undefined){const it=c.items.find(x=>x.ws===o.ws&&x.item===o.it);if(it)it.st=o.v;}else c[o.f]=o.v;return;}
+      if(o.bu){const b=(L.bud||[]).find(x=>x.name===o.bu);if(b)b[o.f]=o.v;return;}
+      const t=L.tasks.find(x=>x.id===o.id);if(!t)return;if(o.pt!==undefined){const p=(t.pts||[]).find(x=>x.t===o.pt);if(p)p.done=o.v;}else t[o.f]=o.v;});
     L.updated=new Date().toISOString();const box=await sealBox(L);
     const r=await gh("PUT",{message:"Update tracker",content:b64e(JSON.stringify(box)),sha:j.sha,branch:"main"},S.tk);
     if(r.ok){OPS=[];S=L;canTeam=!!S.tk;dirty=false;toast("Saved. Everyone sees it now");}
