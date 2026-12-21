@@ -177,9 +177,9 @@ function coStats(c){const one=c.items.length===1&&c.items[0].st==="No status rec
   return {R,A:ap.length,pct:ap.length?Math.round(R/ap.length*100):0,wss};}
 function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit?"":"disabled";
   if(b.ex)return `<div class="co"><div class="rb"><span class="gi" style="--c:#8a8494">${I("building")}</span><span class="nm"><b>${esc(b.name)}</b><span>Excluded from scope</span></span></div></div>`;
-  const ok=BIT.filter(x=>b[x[0]]==="Received"||b[x[0]]==="Not needed").length,pct=Math.round(ok/3*100);
-  return `<div class="co it ${o?"open":""}" data-k="${k}"><button class="rb" aria-expanded="${o}"><span class="ring" style="--p:${pct}"><b>${ok}/3</b></span>
-   <span class="nm"><b>${esc(b.name)}</b><span>${ok} of 3 items received</span><span class="ws6 w3" aria-hidden="true">${BIT.map(x=>`<i style="--c:${C[b[x[0]]]}"></i>`).join("")}</span></span>${I("chev","i chev")}</button>
+  const ap=BIT.filter(x=>b[x[0]]!=="Not needed"),ok=ap.filter(x=>b[x[0]]==="Received").length,n=ap.length,pct=n?Math.round(ok/n*100):0;
+  return `<div class="co it ${o?"open":""}" data-k="${k}"><button class="rb" aria-expanded="${o}"><span class="ring" style="--p:${pct}"><b>${ok}/${n}</b></span>
+   <span class="nm"><b>${esc(b.name)}</b><span>${ok} of ${n} items received</span><span class="ws6 w3" aria-hidden="true">${BIT.map(x=>`<i style="--c:${C[b[x[0]]]}"></i>`).join("")}</span></span>${I("chev","i chev")}</button>
    <div class="dt"><div>${BIT.map(x=>`<div class="iw"><span>${x[1]}</span><select class="ssel" data-b="${bi}" data-f="${x[0]}" aria-label="${x[1]} status" ${dis}>${x[2].map(s=>`<option ${s===b[x[0]]?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")}</div>
     <div class="ed" style="margin-top:10px"><label>Note<textarea class="fld" data-b="${bi}" data-f="note" ${dis}>${esc(b.note)}</textarea></label></div></div></div>`;}
 let tab=0,f=0;const open=new Set();
