@@ -236,18 +236,23 @@ function draw(){
     body+=`</div>`;
   }else if(tab===1)body+=`<div class="pad" style="padding-top:12px">${S.cos.map(coItem).join("")}</div>`;
   else body+=`<div class="pad" style="padding-top:12px">${(S.bud||[]).map(buItem).join("")}</div>`;
-  if(EDIT&&canEdit)body+=`<div class="own">You can edit · <button data-lock>Lock this phone</button></div>`;
+  if(EDIT&&canEdit)body+=`<div class="own">You can edit · <button data-chpw>Change password</button> · <button data-lock>Lock this phone</button></div>${chpw?`<div class="unl"><b>New password</b><p>At least 8 characters. Everyone who opens the link will need the new one.</p><input class="fld" id="np1" type="password" autocomplete="new-password" placeholder="New password"><input class="fld" id="np2" type="password" autocomplete="new-password" placeholder="Type it again"><div class="adp"><button class="btn ghost" data-chpw>Cancel</button><button class="btn" data-setpw>Save password</button></div></div>`:""}`;
   const unl=EDIT&&!canEdit?`<div class="unl"><b>Unlock editing</b><p>Paste your GitHub key once. It stays on this phone only.</p><input class="fld" id="k-in" type="password" autocomplete="off" placeholder="github_pat_…"><button class="btn" data-unl>Unlock</button></div>`:"";
   if(unl)body=body.replace(/(<\/div>)/,"$1"+unl);
   const sv=canEdit&&(dirty||saving)?`<div class="svb"><button data-save ${saving?"disabled":""}>${saving?"Saving…":"Save changes"}</button></div>`:"";
   scr.innerHTML=`<div>${body}</div>${sv}<nav class="tbar">${TB.map((x,i)=>`<button data-tb="${i}" aria-current="${i===tab}">${I(x[1])}${x[0]}</button>`).join("")}</nav>`;
   scr.scrollTop=y;
 }
-let adding=false;
+let adding=false,chpw=false;
 const scr=document.getElementById("scr");
 scr.addEventListener("click",e=>{
   const q=s=>e.target.closest(s);
   if(q("[data-pw]")){const v=document.getElementById("pw-in").value.trim();if(v&&BOX)tryPass(v).then(ok=>{if(ok&&EDIT&&localStorage.getItem(KEY))unlock();});return;}
+  if(q("[data-chpw]")){chpw=!chpw;draw();return;}
+  if(q("[data-setpw]")){const a=document.getElementById("np1").value,b=document.getElementById("np2").value;
+    if(a.length<8){toast("Use at least 8 characters");return;}if(a!==b){toast("The two passwords don't match");return;}
+    (async()=>{const oS=SALT,oK=CK;SALT=crypto.getRandomValues(new Uint8Array(16));CK=await dkey(a,SALT);
+      const ok=await save();if(ok){localStorage.setItem(PWK,a);chpw=false;draw();toast("Password changed. Send the new one to your team");}else{SALT=oS;CK=oK;}})();return;}
   if(q("[data-save]")){save();return;}
   if(q("[data-unl]")){const v=document.getElementById("k-in").value;if(v.trim())unlock(v);return;}
   if(q("[data-lock]")){if(dirty&&!confirm("You have changes that aren't saved. Lock anyway?"))return;localStorage.removeItem(KEY);localStorage.removeItem(PWK);canEdit=false;dirty=false;ready=false;S={groups:[],tasks:[],cos:[],bud:[]};draw();toast("Locked");return;}
@@ -290,15 +295,15 @@ async function unlock(k){if(k)localStorage.setItem(KEY,k.trim());
     const j=await r.json();sha=j.sha;BOX=JSON.parse(b64d(j.content));S=await openBox(BOX);canEdit=true;draw();if(k)toast("Unlocked. You can edit now");}
   catch(e){toast("Couldn't connect. Check your internet");}}
 function markDirty(){dirty=true;draw();}
-async function save(){if(!canEdit||saving)return;saving=true;draw();
+async function save(){if(!canEdit||saving)return false;saving=true;draw();let ok=false;
   S.updated=new Date().toISOString();
   try{const box=await sealBox(S);const r=await gh("PUT",{message:"Update tracker",content:b64e(JSON.stringify(box)),sha,branch:"main"});
-    if(r.ok){const j=await r.json();sha=j.content.sha;dirty=false;toast("Saved. Everyone sees it in about a minute");}
+    if(r.ok){const j=await r.json();sha=j.content.sha;dirty=false;ok=true;toast("Saved. Everyone sees it in about a minute");}
     else if(r.status===409||r.status===422){toast("It was changed somewhere else. Reload the page and edit again");}
     else if(r.status===401||r.status===403){toast("Your key no longer works. Unlock again");localStorage.removeItem(KEY);canEdit=false;}
     else toast("Not saved. Try again");}
   catch(e){toast("Not saved. Check your internet and try again");}
-  saving=false;draw();}
+  saving=false;draw();return ok;}
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
 draw();
 (async()=>{try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});BOX=await r.json();}catch(e){toast("Couldn't load. Check your internet");return;}
