@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Workforce team phone view</title>
+<meta name="claude:search" content="iPhone tracker for a workforce team: a navy banner, Tasks and Right Size tabs with icons, filter chips, tasks grouped in separate boxes, and company cards. Tap a task or company to open its details and change its status, due date, action, checklist ticks, notes and next actions; changes save to the same page.">
+<style>
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f2f2f7;color:#1d1230;font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #FF375E;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.vs{display:flex;gap:6px;justify-content:center;padding:8px;background:#fff;border-bottom:1px solid #e5e5ea;position:sticky;top:0;z-index:30}
+.vs button{height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #e5e5ea;background:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.vs button[aria-pressed=true]{background:#1E0A3C;color:#fff;border-color:#1E0A3C}
+.vd{text-align:center;font-size:13px;color:#6a6277;padding:6px 14px 0;max-width:420px;margin:0 auto}
+.stage{display:grid;justify-items:center;padding:12px}
+.phone{width:min(100%,390px);height:min(844px,calc(100dvh - 40px));min-height:560px;border-radius:44px;border:10px solid #18121f;overflow:hidden;position:relative;background:#f2f2f7;box-shadow:0 20px 50px rgba(40,0,80,.18)}
+@media(max-width:600px){.stage{padding:0}.phone{border:0;border-radius:0;width:100%;height:100dvh;min-height:0;box-shadow:none}}
+.scr{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* banner */
+.bn{background:#1E0A3C;color:#fff;padding:16px 16px 18px;position:relative;overflow:hidden}
+.bn::after{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;border:26px solid rgba(255,55,94,.22)}
+.bn::before{content:"";position:absolute;right:60px;bottom:-60px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.06)}
+.bn small{display:block;font-size:12px;letter-spacing:.02em;opacity:.75}
+.bn h3{margin:2px 0 2px;font-size:22px;line-height:1.15;position:relative;z-index:1}
+.bn p{margin:0;font-size:13px;opacity:.8;position:relative;z-index:1}
+.bn .tab{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:rgba(255,255,255,.12);border-radius:999px;padding:4px 10px;font-size:13px;position:relative;z-index:1}
+/* summary */
+.sum{margin:-10px 12px 0;position:relative;z-index:2;background:#fff;border-radius:16px;padding:12px;box-shadow:0 6px 20px rgba(30,10,60,.08)}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.sg div{display:grid;justify-items:center;gap:2px;font-size:11.5px;color:#6a6277}
+.sg b{font-size:20px;color:#1d1230;line-height:1}
+.sg span.ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c)}
+.nx{display:flex;gap:8px;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid #eee;font-size:13.5px}
+.nx svg{color:#FF375E}
+/* chips, search */
+.fch{display:flex;gap:6px;overflow-x:auto;padding:12px 12px 8px;scrollbar-width:none;position:sticky;top:0;background:#f2f2f7;z-index:4}
+.fch button{flex:none;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:999px;border:1px solid #e5e5ea;background:#fff;cursor:pointer;font-size:13px}
+.fch button[aria-pressed=true]{background:#1E0A3C;border-color:#1E0A3C;color:#fff}
+.tools{display:flex;gap:8px;padding:10px 12px 0}
+.srch{flex:1;display:flex;align-items:center;gap:6px;background:#fff;border:1px solid #e5e5ea;border-radius:12px;padding:0 10px;height:40px;color:#8a8494}
+.srch input{border:0;outline:0;flex:1;font-size:16px;background:none;color:#1d1230}
+.seg{display:flex;background:#e9e9ef;border-radius:10px;padding:2px}
+.seg button{border:0;background:none;padding:0 10px;height:36px;border-radius:8px;font-size:13px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* rows */
+.pad{padding:4px 12px 16px}
+.sec{font-size:13px;font-weight:700;color:#6a6277;margin:12px 4px 6px;display:flex;align-items:center;gap:6px}
+.list{background:#fff;border-radius:14px;overflow:hidden}
+.it+.it{border-top:1px solid #ececf1}
+.rb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;cursor:pointer;min-height:56px}
+.gi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--c);flex:none}
+.nm{flex:1;display:block}
+.nm b{display:block;font-size:15px;font-weight:600}
+.nm span{display:block;font-size:12.5px;color:#6a6277}
+.late{color:#D7193F!important;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff)}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.chev{color:#b3aebb;transition:transform .2s}
+.open .chev{transform:rotate(90deg)}
+.dt{display:none;padding:0 12px 12px 58px;font-size:13.5px}
+.open .dt{display:block;animation:dn .2s ease-out}
+@keyframes dn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+.kv>span:nth-child(odd){color:#6a6277;display:flex;align-items:center;gap:5px}
+.ck{margin-top:8px;background:#f7f6fa;border-radius:10px;padding:6px 10px}
+.ck div{display:flex;align-items:center;gap:8px;padding:5px 0}
+.ck i{width:18px;height:18px;border-radius:6px;border:2px solid #c9c4d1;display:grid;place-items:center;flex:none;font-style:normal}
+.ck .y i{background:#0F9A62;border-color:#0F9A62;color:#fff}
+.ck .y span{color:#6a6277;text-decoration:line-through}
+.ck small{margin-left:auto;color:#6a6277}
+.prog{height:6px;border-radius:6px;background:#ececf1;overflow:hidden;margin-top:6px}.prog i{display:block;height:100%;background:#0F9A62}
+/* company */
+.co{background:#fff;border-radius:14px;margin-bottom:10px;overflow:hidden}
+.co .rb{align-items:flex-start}
+.nm .ws6{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:8px}
+.ws6 i{height:6px;border-radius:3px;background:var(--c)}
+.co .dt{padding-left:12px}
+.wl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 8px;align-items:center}
+.ring{--p:0;width:54px;height:54px;border-radius:50%;background:conic-gradient(#0F9A62 calc(var(--p)*1%),#ececf1 0);display:grid;place-items:center;flex:none}
+.ring b{width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px}
+/* bottom tabs */
+.tbar{margin-top:auto;position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1fr;background:rgba(255,255,255,.96);border-top:1px solid #e5e5ea;padding:4px 0 10px;z-index:6}
+.tbar button{border:0;background:none;display:grid;justify-items:center;gap:2px;padding:6px 0;font-size:12px;color:#8a8494;cursor:pointer;min-height:48px}
+.tbar button svg{width:22px;height:22px}
+.tbar button[aria-current=true]{color:#FF375E;font-weight:700}
+.empty{padding:16px;text-align:center;color:#6a6277}
+</style>
+<style>
+.grp{background:#fff;border-radius:16px;overflow:hidden;margin-bottom:14px}
+.gh{display:flex;align-items:center;gap:10px;padding:12px 12px 10px;border-bottom:1px solid #ececf1}
+.gh b{flex:1;font-size:16px}
+.gh span.c{font-size:12.5px;color:#6a6277}
+.grp .gi{width:32px;height:32px;border-radius:10px}
+.it .rb .dot{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none;margin:0 4px 0 2px}
+.dt{padding-left:30px}
+.ssel{appearance:none;-webkit-appearance:none;border:1px solid #e5e5ea;border-radius:10px;padding:8px 30px 8px 10px;font-size:16px;font-weight:600;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8494' stroke-width='1.8' fill='none'/%3E%3C/svg%3E") no-repeat right 10px center;min-height:40px;max-width:100%}
+.fld{width:100%;border:1px solid #e5e5ea;border-radius:10px;padding:8px 10px;font-size:16px;background:#fff;min-height:40px}
+textarea.fld{resize:vertical;min-height:60px}
+.ck label{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;min-height:40px}
+.ck input{width:22px;height:22px;accent-color:#0F9A62;flex:none}
+.ck label.y span{color:#6a6277;text-decoration:line-through}
+.ck small{margin-left:auto;color:#6a6277}
+.ed{display:grid;gap:10px;margin-top:4px}
+.ed>label{display:grid;gap:4px;font-size:12.5px;color:#6a6277}
+.iw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #f0eff4}
+.iw:first-child{border-top:0}
+.iw span small{display:block;color:#6a6277;font-size:12px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translate(-50%,10px);background:#1E0A3C;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ro{font-size:12.5px;color:#6a6277;padding:8px 12px 0;text-align:center}
+</style>
+<main class="stage"><div class="phone"><div class="scr" id="scr"></div></div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="seed">{"groups": ["Right Size", "Projects", "Monthly reporting", "Year-end reporting", "Workforce report", "Ad-hoc"], "tasks": [{"id": "t0", "g": "Right Size", "n": "Group Workforce Right Size", "due": "", "st": "In progress", "note": "", "pts": []}, {"id": "t1", "g": "Right Size", "n": "GCHRO endorsement", "due": "", "st": "Not started", "note": "", "pts": []}, {"id": "t2", "g": "Projects", "n": "Workforce Report Automation", "due": "30 Oct", "st": "In progress", "note": "Initial version", "pts": [{"t": "Excel: Group workforce data (actual, in and out)", "due": "", "done": false}, {"t": "Excel: Transfer", "due": "", "done": false}, {"t": "Excel: Secondee", "due": "", "done": false}, {"t": "Excel: Attrition analysis", "due": "", "done": false}, {"t": "Excel: Phone View", "due": "", "done": false}, {"t": "Excel: Strategic views", "due": "", "done": false}, {"t": "Excel: ExCom", "due": "", "done": false}, {"t": "Excel: NRC", "due": "", "done": false}, {"t": "GCEO report and attrition click", "due": "", "done": false}]}, {"id": "t3", "g": "Projects", "n": "Group Workforce Engine", "due": "3 Nov", "st": "In progress", "note": "", "pts": []}, {"id": "t4", "g": "Monthly reporting", "n": "Jan to Oct 2026 reports", "due": "", "st": "Done", "note": "", "pts": []}, {"id": "t5", "g": "Monthly reporting", "n": "November 2026 reports", "due": "30 Dec", "st": "In progress", "note": "", "pts": [{"t": "GCEO report", "due": "30 Dec", "done": false}]}, {"id": "t6", "g": "Year-end reporting", "n": "Annual report 2026", "due": "31 Jan", "st": "Not started", "note": "", "pts": []}, {"id": "t7", "g": "Year-end reporting", "n": "Q3 reporting", "due": "", "st": "Done", "note": "", "pts": [{"t": "Sep Group Workforce Report", "due": "18 Oct", "done": true}, {"t": "Sep Transfer and Secondee Report", "due": "20 Oct", "done": true}, {"t": "Sep GCEO Report", "due": "21 Oct", "done": true}, {"t": "Sep Phone View", "due": "22 Oct", "done": true}, {"t": "Strategy execution index", "due": "25 Oct", "done": true}, {"t": "PPL Index Q3", "due": "25 Oct", "done": true}, {"t": "National Employment Plan (detailed)", "due": "25 Oct", "done": true}, {"t": "NRC Q3", "due": "26 Oct", "done": true}, {"t": "Sep Strategic Dashboard", "due": "Last week of Oct", "done": true}, {"t": "Sep Sub Dashboard", "due": "Last week of Oct", "done": true}, {"t": "ExCom Q3", "due": "3 Nov", "done": true}]}, {"id": "t8", "g": "Workforce report", "n": "Solutions’ sub data slide", "due": "Oct", "st": "Done", "note": "", "pts": []}, {"id": "t9", "g": "Workforce report", "n": "Subsidiary cost", "due": "", "st": "Not started", "note": "", "pts": []}, {"id": "t10", "g": "Ad-hoc", "n": "Building IoT and Sirar", "due": "8 Oct", "st": "Done", "note": "", "pts": []}], "cos": [{"name": "Center3", "items": [{"ws": "Business plan", "item": "Revenue", "due": "6 Aug", "st": "Received"}, {"ws": "Business plan", "item": "OpEx", "due": "6 Aug", "st": "Pending"}, {"ws": "Business plan", "item": "Manpower cost", "due": "6 Aug", "st": "Received"}, {"ws": "Structure", "item": "All levels", "due": "6 Aug", "st": "Partially received"}, {"ws": "Mandate", "item": "All levels", "due": "6 Aug", "st": "Partially received"}, {"ws": "Structure changes", "item": "Full submission", "due": "6 Aug", "st": "Received"}, {"ws": "Employee mapping", "item": "Full submission", "due": "13 Aug", "st": "Received"}, {"ws": "Workload volume", "item": "Full submission", "due": "24 Sep", "st": "Pending"}], "note": "Missing OpEx F", "act": "Reminder on Workload, OpEx, and GM and below structure"}, {"name": "Channels", "items": [{"ws": "Business plan", "item": "Revenue", "due": "6 Aug", "st": "Received"}, {"ws": "Business plan", "item": "OpEx", "due": "6 Aug", "st": "Received"}, {"ws": "Business plan", "item": "Manpower cost", "due": "6 Aug", "st": "Received"}, {"ws": "Structure", "item": "All levels", "due": "6 Aug", "st": "Received"}, {"ws": "Mandate", "item": "All levels", "due": "6 Aug", "st": "Received"}, {"ws": "Structure changes", "item": "Full submission", "due": "6 Aug", "st": "Received"}, {"ws": "Employee mapping", "item": "Full submission", "due": "13 Aug", "st": "Needs adjustment"}, {"ws": "Workload volume", "item": "Full submission", "due": "24 Sep", "st": "Pending"}], "note": "Missing 2029 F, Sent an inquiry about Employee Mapping", "act": "-"}, {"name": "Iotsquared", "items": [{"ws": "Business plan", "item": "Revenue", "due": "6 Aug", "st": "Received"}, {"ws": "Business plan", "item": "OpEx", "due": "6 Aug", "st": "Received"}, {"ws": "Business plan", "item": "Manpower cost", "due": "6 Aug", "st": "Received"}, {"ws": "Structure", "item": "All levels", "due": "6 Aug", "st": "Needs confirmation"}, {"ws": "Mandate", "item": "All levels", "due": "6 Aug", "st": "Needs confirmation"}, {"ws": "Structure changes", "item": "Full submission", "due": "6 Aug", "st": "Received"}, {"ws": "Employee mapping", "item": "Full submission", "due": "13 Aug", "st": "Pending"}, {"ws": "Workload volume", "item": "Full submission", "due": "24 Sep", "st": "Pending"}], "note": "Missing 2029 F", "act": "Reminder on Employee Mapping and Workload, Need new structure"}, {"name": "SCCC", "items": [{"ws": "Business plan", "item": "Revenue", "due": "6 Aug", "st": "Received"}, {"ws": "Business plan", "item": "OpEx", "due": "6 Aug", "st": "Received"}, {"ws": "Business plan", "item": "Manpower cost", "due": "6 Aug", "st": "Received"}, {"ws": "Structure", "item": "All levels", "due": "6 Aug", "st": "Received"}, {"ws": "Mandate", "item": "All levels", "due": "6 Aug", "st": "Received"}, {"ws": "Structure changes", "item": "Full submission", "due": "6 Aug", "st": "Received"}, {"ws": "Employee mapping", "item": "Full submission", "due": "13 Aug", "st": "Received"}, {"ws": "Workload volume", "item": "Full submission", "due": "24 Sep", "st": "Needs adjustment"}], "note": "Missing MP Cost F", "act": "Request a consolidated workload"}, {"name": "Sirar", "items": [{"ws": "Business plan", "item": "Revenue", "due": "6 Aug", "st": "Pending"}, {"ws": "Business plan", "item": "OpEx", "due": "6 Aug", "st": "Pending"}, {"ws": "Business plan", "item": "Manpower cost", "due": "6 Aug", "st": "Pending"}, {"ws": "Structure", "item": "All levels", "due": "6 Aug", "st": "Pending"}, {"ws": "Mandate", "item": "All levels", "due": "6 Aug", "st": "Pending"}, {"ws": "Structure changes", "item": "Full submission", "due": "6 Aug", "st": "Pending"}, {"ws": "Employee mapping", "item": "Full submission", "due": "13 Aug", "st": "Pending"}, {"ws": "Workload volume", "item": "Full submission", "due": "24 Sep", "st": "Pending"}], "note": "Subsidiary Feedback: Will start in September 2026", "act": "-"}, {"name": "Solutions", "items": [{"ws": "Business plan", "item": "Revenue", "due": "6 Aug", "st": "Pending"}, {"ws": "Business plan", "item": "OpEx", "due": "6 Aug", "st": "Pending"}, {"ws": "Business plan", "item": "Manpower cost", "due": "6 Aug", "st": "Pending"}, {"ws": "Structure", "item": "All levels", "due": "6 Aug", "st": "Pending"}, {"ws": "Mandate", "item": "All levels", "due": "6 Aug", "st": "Pending"}, {"ws": "Structure changes", "item": "Full submission", "due": "6 Aug", "st": "Pending"}, {"ws": "Employee mapping", "item": "Full submission", "due": "13 Aug", "st": "Pending"}, {"ws": "Workload volume", "item": "Full submission", "due": "24 Sep", "st": "Pending"}], "note": "", "act": "Meeting This week"}, {"name": "Specialized", "items": [{"ws": "Business plan", "item": "Revenue", "due": "6 Aug", "st": "Pending"}, {"ws": "Business plan", "item": "OpEx", "due": "6 Aug", "st": "Pending"}, {"ws": "Business plan", "item": "Manpower cost", "due": "6 Aug", "st": "Received"}, {"ws": "Structure", "item": "All levels", "due": "6 Aug", "st": "Received"}, {"ws": "Mandate", "item": "All levels", "due": "6 Aug", "st": "Received"}, {"ws": "Structure changes", "item": "Full submission", "due": "6 Aug", "st": "Received"}, {"ws": "Employee mapping", "item": "Full submission", "due": "13 Aug", "st": "Received"}, {"ws": "Workload volume", "item": "Full submission", "due": "24 Sep", "st": "Pending"}], "note": "Missing Revenue and OpEx", "act": "Reminder on Workload and OpEx and Revenue"}, {"name": "stc Bahrain", "items": [{"ws": "Business plan", "item": "Revenue", "due": "6 Aug", "st": "Received"}, {"ws": "Business plan", "item": "OpEx", "due": "6 Aug", "st": "Received"}, {"ws": "Business plan", "item": "Manpower cost", "due": "6 Aug", "st": "Received"}, {"ws": "Structure", "item": "All levels", "due": "6 Aug", "st": "Received"}, {"ws": "Mandate", "item": "All levels", "due": "6 Aug", "st": "Received"}, {"ws": "Structure changes", "item": "Full submission", "due": "6 Aug", "st": "Not applicable"}, {"ws": "Employee mapping", "item": "Full submission", "due": "13 Aug", "st": "Received"}, {"ws": "Workload volume", "item": "Full submission", "due": "24 Sep", "st": "Received"}], "note": "", "act": ""}, {"name": "stc Bank", "items": [{"ws": "", "item": "", "due": "", "st": "No status recorded"}], "note": "", "act": ""}, {"name": "stc Kuwait", "items": [{"ws": "Business plan", "item": "Revenue", "due": "6 Aug", "st": "Pending"}, {"ws": "Business plan", "item": "OpEx", "due": "6 Aug", "st": "Pending"}, {"ws": "Business plan", "item": "Manpower cost", "due": "6 Aug", "st": "Pending"}, {"ws": "Structure", "item": "All levels", "due": "6 Aug", "st": "Pending"}, {"ws": "Mandate", "item": "All levels", "due": "6 Aug", "st": "Pending"}, {"ws": "Structure changes", "item": "Full submission", "due": "6 Aug", "st": "Pending"}, {"ws": "Employee mapping", "item": "Full submission", "due": "13 Aug", "st": "Pending"}, {"ws": "Workload volume", "item": "Full submission", "due": "24 Sep", "st": "Pending"}], "note": "", "act": "Meeting This week"}], "updated": "2026-12-21T15:55:46.847029+03:00"}</script>
+<script>
+{
+let S=JSON.parse(document.getElementById("seed").textContent);
+let ref=null,canEdit=false,busy=false,pending=false;
+const esc=s=>String(s??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const P={list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ layers:'<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>',
+ calc:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M9 15l2 2 4-4"/>',file:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>',
+ bolt:'<path d="M13 2 3 14h8l-1 8 10-12h-8z"/>',alert:'<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',play:'<circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/>',
+ pause:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',circle:'<circle cx="12" cy="12" r="9"/>',
+ chev:'<path d="m9 6 6 6-6 6"/>',building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/>'};
+const I=(n,c="i")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
+const GI={"Right Size":["target","#4F008C"],"Projects":["layers","#2A56C6"],"Monthly reporting":["cal","#0B7A8A"],"Year-end reporting":["calc","#C25A00"],"Workforce report":["file","#8A5CC9"],"Ad-hoc":["bolt","#FF375E"]};
+const gi=g=>{const x=GI[g]||["list","#4F008C"];return `<span class="gi" style="--c:${x[1]}">${I(x[0])}</span>`;};
+const C={"Received":"#0F9A62","Done":"#0F9A62","Pending":"#C98400","Not received":"#C98400","Partially received":"#2A56C6","Partial":"#2A56C6","In progress":"#2A56C6","Needs adjustment":"#C21E45","Needs escalation":"#C21E45","Needs confirmation":"#0B7A8A","Under validation":"#0B7A8A","Finalizing":"#8A5CC9","Delayed":"#C25A00","On hold":"#7A7486","Not started":"#B3AEBB","Not applicable":"#B3AEBB"};
+const TST=["Not started","In progress","Under validation","Finalizing","Delayed","Needs escalation","On hold","Done"];
+const IST=["Received","Partially received","Pending","Needs adjustment","Needs confirmation","Not applicable"];
+const WSN=["Business plan","Structure","Mandate","Structure changes","Employee mapping","Workload volume"];
+const pill=s=>`<span class="pill" style="--c:${C[s]||"#8A8494"}">${esc(s)}</span>`;
+const now=new Date(),TD=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+const pdue=s=>{if(!s)return null;s=s.trim().toLowerCase();const yr=mo=>TD.getFullYear()+((TD.getMonth()>=9&&mo<3)?1:0);let m=s.match(/^(\d{1,2})\s*([a-z]{3})/);
+  if(m&&m[2] in MON)return new Date(yr(MON[m[2]]),MON[m[2]],+m[1]);m=s.match(/^([a-z]{3})[a-z]*$/);if(m&&m[1] in MON)return new Date(yr(MON[m[1]]),MON[m[1]]+1,0);return null;};
+const days=t=>{const d=pdue(t.due);return d?Math.round((d-TD)/864e5):null;};
+const when=t=>{const n=days(t);if(!t.due)return "No date";if(t.st==="Done"||n===null)return "Due "+esc(t.due);
+  if(n<0)return `<span class="late">${-n} days late · ${esc(t.due)}</span>`;if(n===0)return `<span class="late">Due today</span>`;return `Due ${esc(t.due)} · in ${n} day${n>1?"s":""}`;};
+const isLate=t=>{const n=days(t);return t.st!=="Done"&&n!==null&&n<0;};
+const isProg=t=>["In progress","Under validation","Finalizing","Delayed","Needs escalation"].includes(t.st);
+const F=[["All","list",t=>1],["Past due","alert",isLate],["In progress","play",isProg],["Not started","circle",t=>t.st==="Not started"],["On hold","pause",t=>t.st==="On hold"],["Done","check",t=>t.st==="Done"]];
+function coStats(c){const one=c.items.length===1&&c.items[0].st==="No status recorded";if(one)return {none:true};
+  const ap=c.items.filter(i=>i.st!=="Not applicable"),R=ap.filter(i=>i.st==="Received").length;
+  const wss=WSN.map(w=>{const it=c.items.filter(i=>i.ws===w),a=it.filter(i=>i.st!=="Not applicable"),r=a.filter(i=>i.st==="Received").length;let s;
+    if(!a.length)s="Not applicable";else if(r===a.length)s="Received";else if(a.some(i=>i.st==="Needs adjustment"))s="Needs adjustment";else if(a.some(i=>i.st==="Needs confirmation"))s="Needs confirmation";
+    else if(a.length===1&&a[0].st==="Partially received")s="Partially received";else if(r===0&&!a.some(i=>i.st==="Partially received"))s="Pending";else s="Partial";
+    return {w,s,txt:s==="Partial"?`Partial ${r}/${a.length}`:s==="Pending"?"Not received":s};});
+  return {R,A:ap.length,pct:ap.length?Math.round(R/ap.length*100):0,wss};}
+let tab=0,f=0;const open=new Set();
+function stamp(){const d=new Date(S.updated||Date.now());return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
+function taskItem(t){const pts=t.pts||[],dn=pts.filter(p=>p.done).length,k=t.id,o=open.has(k),dis=canEdit?"":"disabled";
+  return `<div class="it ${o?"open":""}" data-k="${k}"><button class="rb" aria-expanded="${o}"><span class="dot" style="--c:${C[t.st]}"></span>
+   <span class="nm"><b>${esc(t.n)}</b><span>${when(t)}</span></span>${pill(t.st)}${I("chev","i chev")}</button>
+   <div class="dt"><div class="ed">
+    <label>Status<select class="ssel" data-t="${k}" data-f="st" ${dis}>${TST.map(s=>`<option ${s===t.st?"selected":""}>${s}</option>`).join("")}</select></label>
+    <label>Due date<input class="fld" data-t="${k}" data-f="due" value="${esc(t.due)}" placeholder="e.g. 30 Dec" ${dis}></label>
+    <label>Action<textarea class="fld" data-t="${k}" data-f="note" placeholder="What happens next" ${dis}>${esc(t.note)}</textarea></label></div>
+    ${pts.length?`<div class="ck"><div style="font-weight:600;padding-top:6px">Details ${dn} of ${pts.length} done</div><div class="prog"><i style="width:${dn/pts.length*100}%"></i></div>
+      ${pts.map((p,j)=>`<label class="${p.done?"y":""}"><input type="checkbox" data-t="${k}" data-p="${j}" ${p.done?"checked":""} ${dis}><span>${esc(p.t)}</span>${p.due?`<small>${esc(p.due)}</small>`:""}</label>`).join("")}</div>`:""}
+   </div></div>`;}
+function coItem(c,ci){const s=coStats(c),k="c"+ci,o=open.has(k),dis=canEdit?"":"disabled";
+  if(s.none)return `<div class="co"><div class="rb"><span class="gi" style="--c:#8a8494">${I("building")}</span><span class="nm"><b>${esc(c.name)}</b><span>No status recorded</span></span></div></div>`;
+  return `<div class="co it ${o?"open":""}" data-k="${k}"><button class="rb" aria-expanded="${o}"><span class="ring" style="--p:${s.pct}"><b>${s.pct}%</b></span>
+   <span class="nm"><b>${esc(c.name)}</b><span>${s.R} of ${s.A} items received</span><span class="ws6" aria-hidden="true">${s.wss.map(x=>`<i style="--c:${C[x.s]}"></i>`).join("")}</span></span>${I("chev","i chev")}</button>
+   <div class="dt"><div>${c.items.map((it,j)=>`<div class="iw"><span>${esc(it.ws)}${it.item!=="Full submission"&&it.item!=="All levels"?`<small>${esc(it.item)}</small>`:""}</span>
+      <select class="ssel" data-c="${ci}" data-i="${j}" aria-label="${esc(it.ws)} status" ${dis}>${IST.map(x=>`<option ${x===it.st?"selected":""}>${x}</option>`).join("")}</select></div>`).join("")}</div>
+    <div class="ed" style="margin-top:10px"><label>Note<textarea class="fld" data-c="${ci}" data-f="note" ${dis}>${esc(c.note)}</textarea></label>
+    <label>Next action<textarea class="fld" data-c="${ci}" data-f="act" ${dis}>${esc(c.act)}</textarea></label></div></div></div>`;}
+function draw(){
+  const scr=document.getElementById("scr"),y=scr.scrollTop;
+  let body=`<div class="bn"><small>stc Group · Human Resources</small><h3>Group Workforce Tracker</h3><p>Updated ${stamp()}</p><span class="tab">${tab?I("target"):I("list")} ${tab?"Right Size":"Team tasks"}</span></div>`;
+  if(tab===0){
+    body+=`<div class="fch">${F.map((x,i)=>`<button data-fl="${i}" aria-pressed="${i===f}">${I(x[1])}${x[0]} ${S.tasks.filter(x[2]).length}</button>`).join("")}</div><div class="pad">`;
+    const gs=S.groups.map(g=>[g,S.tasks.filter(t=>t.g===g&&F[f][2](t))]).filter(x=>x[1].length);
+    body+=gs.length?gs.map(([g,l])=>{const all=S.tasks.filter(t=>t.g===g);return `<section class="grp"><div class="gh">${gi(g)}<b>${esc(g)}</b><span class="c">${all.filter(t=>t.st==="Done").length} of ${all.length} done</span></div>${l.map(taskItem).join("")}</section>`;}).join(""):`<div class="grp empty">No tasks here</div>`;
+    body+=`</div>`;
+  }else body+=`<div class="pad" style="padding-top:12px">${S.cos.map(coItem).join("")}</div>`;
+  scr.innerHTML=`<div>${body}</div><nav class="tbar">${[["Tasks","list"],["Right Size","target"]].map((x,i)=>`<button data-tb="${i}" aria-current="${i===tab}">${I(x[1])}${x[0]}</button>`).join("")}</nav>`;
+  scr.scrollTop=y;
+}
+const scr=document.getElementById("scr");
+scr.addEventListener("click",e=>{
+  const fl=e.target.closest("[data-fl]");if(fl){f=+fl.dataset.fl;draw();return;}
+  const tb=e.target.closest("[data-tb]");if(tb){tab=+tb.dataset.tb;open.clear();draw();scr.scrollTop=0;return;}
+  const rb=e.target.closest(".it>.rb");if(rb){const it=rb.parentElement,k=it.dataset.k;open.has(k)?open.delete(k):open.add(k);it.classList.toggle("open");rb.setAttribute("aria-expanded",open.has(k));}
+});
+function apply(el){
+  if(el.dataset.t){const t=S.tasks.find(x=>x.id===el.dataset.t);if(!t)return;
+    if(el.dataset.p!==undefined){t.pts[+el.dataset.p].done=el.checked;}else{t[el.dataset.f]=el.value.trim();}}
+  else if(el.dataset.c){const c=S.cos[+el.dataset.c];if(el.dataset.i!==undefined)c.items[+el.dataset.i].st=el.value;else c[el.dataset.f]=el.value.trim();}
+  else return;
+  S.updated=new Date().toISOString();draw();save();
+}
+scr.addEventListener("change",e=>{if(canEdit)apply(e.target);});
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2200);}
+async function save(){
+  if(!ref){toast("Changes can't be saved here");return;}
+  if(busy){pending=true;return;}busy=true;
+  try{await ref.set(JSON.parse(JSON.stringify(S)));toast("Saved");}
+  catch(err){if(err&&err.code==="invalid_argument"){canEdit=false;draw();toast("You can view this page but not change it");}else toast("Not saved. Check your connection and try again");}
+  busy=false;if(pending){pending=false;save();}
+}
+draw();
+(async()=>{try{
+  const db=window.claude&&claude.use?await claude.use("db"):null;if(!db)return;
+  const u=await claude.use("user");const w=u&&u.can?await u.can("data.write"):null;
+  ref=db.doc("tracker/main");canEdit=w!==false;draw();
+  ref.onSnapshot(s=>{if(s.exists&&!busy){const d=s.data();if(JSON.stringify(d)!==JSON.stringify(S)){S=JSON.parse(JSON.stringify(d));draw();}}},()=>{});
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
