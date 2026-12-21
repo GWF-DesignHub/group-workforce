@@ -170,7 +170,8 @@ const P={list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',ta
 const I=(n,c="i")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const GI={"Right Size":["target","#4F008C"],"Projects":["layers","#2A56C6"],"Monthly reporting":["cal","#0B7A8A"],"Year-end reporting":["calc","#C25A00"],"Workforce report":["file","#8A5CC9"],"Ad-hoc":["bolt","#FF375E"]};
 const gi=g=>{const x=GI[g]||["list","#4F008C"];return `<span class="gi" style="--c:${x[1]}">${I(x[0])}</span>`;};
-const C={"Received":"#0F9A62","Done":"#0F9A62","Pending":"#C98400","Not received":"#C98400","Partially received":"#2A56C6","Partial":"#2A56C6","In progress":"#2A56C6","Needs adjustment":"#C21E45","Needs escalation":"#C21E45","Needs confirmation":"#0B7A8A","Under validation":"#0B7A8A","Finalizing":"#8A5CC9","Delayed":"#C25A00","On hold":"#7A7486","Not started":"#B3AEBB","Not applicable":"#B3AEBB","Not needed":"#B3AEBB","Not submitted":"#C21E45"};
+const C={"Received":"#0F9A62","Done":"#0F9A62","Pending":"#C98400","Not received":"#C98400","Partially received":"#2A56C6","Partial":"#2A56C6","In progress":"#2A56C6","Needs adjustment":"#C21E45","Needs escalation":"#C21E45","Needs confirmation":"#0B7A8A","Under validation":"#0B7A8A","Finalizing":"#8A5CC9","Delayed":"#C25A00","On hold":"#7A7486","Not started":"#B3AEBB","Not applicable":"#B3AEBB","Obtained":"#0F9A62","Not obtained":"#C98400","Not needed":"#B3AEBB","Not submitted":"#C21E45"};
+const DN=s=>s==="Done"||s==="Obtained",AST=["Not obtained","Obtained"],isAp=t=>/endorse|approv|confirm/i.test(t.n);
 const TST=["Not started","In progress","Under validation","Finalizing","Delayed","Needs escalation","On hold","Done"];
 const IST=["Received","Partially received","Pending","Needs adjustment","Needs confirmation","Not applicable"];
 const BST=["Received","Pending","Not submitted"],HST=["Received","Not needed","Pending","Not submitted"];
@@ -182,11 +183,11 @@ const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,de
 const pdue=s=>{if(!s)return null;s=s.trim().toLowerCase();const yr=mo=>TD.getFullYear()+((TD.getMonth()>=9&&mo<3)?1:0);let m=s.match(/^(\d{1,2})\s*([a-z]{3})/);
   if(m&&m[2] in MON)return new Date(yr(MON[m[2]]),MON[m[2]],+m[1]);m=s.match(/^([a-z]{3})[a-z]*$/);if(m&&m[1] in MON)return new Date(yr(MON[m[1]]),MON[m[1]]+1,0);return null;};
 const days=t=>{const d=pdue(t.due);return d?Math.round((d-TD)/864e5):null;};
-const when=t=>{const n=days(t);if(!t.due)return "No date";if(t.st==="Done"||n===null)return "Due "+esc(t.due);
+const when=t=>{const n=days(t);if(!t.due)return "No date";if(DN(t.st)||n===null)return "Due "+esc(t.due);
   if(n<0)return `<span class="late">${-n} days late · ${esc(t.due)}</span>`;if(n===0)return `<span class="late">Due today</span>`;return `Due ${esc(t.due)} · in ${n} day${n>1?"s":""}`;};
-const isLate=t=>{const n=days(t);return t.st!=="Done"&&n!==null&&n<0;};
+const isLate=t=>{const n=days(t);return !DN(t.st)&&n!==null&&n<0;};
 const isProg=t=>["In progress","Under validation","Finalizing","Delayed","Needs escalation"].includes(t.st);
-const F=[["All","list",t=>1],["Past due","alert",isLate],["In progress","play",isProg],["Not started","circle",t=>t.st==="Not started"],["On hold","pause",t=>t.st==="On hold"],["Done","check",t=>t.st==="Done"]];
+const F=[["All","list",t=>1],["Past due","alert",isLate],["In progress","play",isProg],["Not started","circle",t=>t.st==="Not started"||t.st==="Not obtained"],["On hold","pause",t=>t.st==="On hold"],["Done","check",t=>DN(t.st)]];
 function coStats(c){const one=c.items.length===1&&c.items[0].st==="No status recorded";if(one)return {none:true};
   const ap=c.items.filter(i=>i.st!=="Not applicable"),R=ap.filter(i=>i.st==="Received").length;
   const wss=WSN.map(w=>{const it=c.items.filter(i=>i.ws===w),a=it.filter(i=>i.st!=="Not applicable"),r=a.filter(i=>i.st==="Received").length;let s;
@@ -204,13 +205,13 @@ function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit?"":"disabled";
 let tab=0,f=0;const open=new Set();
 function stamp(){const d=new Date(S.updated||Date.now());return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
 function taskItem(t){const pts=t.pts||[],dn=pts.filter(p=>p.done).length,k=t.id,o=open.has(k),dis=canEdit?"":"disabled";
-  return `<div class="it ${o?"open":""} ${t.st==="Done"?"dn":""}" data-k="${k}"><button class="rb" aria-expanded="${o}"><span class="dot" style="--c:${C[t.st]}"></span>
-   <span class="nm"><b>${esc(t.n)}</b><span>${when(t)}</span></span>${pill(t.st)}${I("chev","i chev")}</button>
-   <div class="dt"><div class="ed">
+  return `<div class="it ${o?"open":""} ${DN(t.st)?"dn":""}" data-k="${k}"><button class="rb" aria-expanded="${o}" ${canEdit||pts.length?"":"data-nx"}><span class="dot" style="--c:${C[t.st]}"></span>
+   <span class="nm"><b>${esc(t.n)}</b><span>${when(t)}</span></span>${pill(t.st)}${canEdit||pts.length?I("chev","i chev"):`<span style="width:18px;flex:none"></span>`}</button>
+   <div class="dt">${canEdit?`<div class="ed">
     ${canEdit?`<label>Task<input class="fld" data-t="${k}" data-f="n" value="${esc(t.n)}"></label><label>Group<select class="ssel" data-t="${k}" data-f="g">${S.groups.map(g=>`<option ${g===t.g?"selected":""}>${esc(g)}</option>`).join("")}</select></label>`:""}
-    <label>Status<select class="ssel" data-t="${k}" data-f="st" ${dis}>${TST.map(s=>`<option ${s===t.st?"selected":""}>${s}</option>`).join("")}</select></label>
+    <label>Status<select class="ssel" data-t="${k}" data-f="st" ${dis}>${(isAp(t)?AST:TST).map(s=>`<option ${s===t.st?"selected":""}>${s}</option>`).join("")}</select></label>
     <label>Due date<input class="fld" data-t="${k}" data-f="due" value="${esc(t.due)}" placeholder="e.g. 30 Dec" ${dis}></label>
-    <label>Action<textarea class="fld" data-t="${k}" data-f="note" placeholder="-" ${dis}>${esc(t.note)}</textarea></label></div>
+    <label>Action<textarea class="fld" data-t="${k}" data-f="note" placeholder="-" ${dis}>${esc(t.note)}</textarea></label></div>`:""}
     ${pts.length?`<div class="ck"><div style="font-weight:600;padding-top:6px">Details ${dn} of ${pts.length} done</div><div class="prog"><i style="width:${dn/pts.length*100}%"></i></div>
       ${pts.map((p,j)=>`<div class="ptr"><label class="${p.done?"y":""}"><input type="checkbox" data-t="${k}" data-p="${j}" ${p.done?"checked":""} ${dis}><span>${esc(p.t)}</span>${p.due?`<small>${esc(p.due)}</small>`:""}</label>${canEdit?`<button class="xb" data-rmp="${k}:${j}" aria-label="Remove detail">×</button>`:""}</div>`).join("")}</div>`:""}
     ${canEdit?`<div class="adp"><input class="fld" id="np-${k}" placeholder="Add a detail"><button class="btn ghost" data-adp="${k}">Add</button></div><div style="margin-top:12px"><button class="btn red" data-del="${k}">Delete task</button></div>`:""}
@@ -233,7 +234,7 @@ function draw(){
   if(tab===0){
     body+=`<div class="fch">${F.map((x,i)=>`<button data-fl="${i}" aria-pressed="${i===f}">${I(x[1])}${x[0]} ${S.tasks.filter(x[2]).length}</button>`).join("")}</div><div class="pad">`;
     const gs=S.groups.map(g=>[g,S.tasks.filter(t=>t.g===g&&F[f][2](t))]).filter(x=>x[1].length);
-    body+=gs.length?gs.map(([g,l])=>{const all=S.tasks.filter(t=>t.g===g);return `<section class="grp"><div class="gh">${gi(g)}<b>${esc(g)}</b><span class="c">${all.filter(t=>t.st==="Done").length} of ${all.length} done</span></div>${[...l].sort((a,b)=>(a.st==="Done")-(b.st==="Done")).map(taskItem).join("")}</section>`;}).join(""):`<div class="grp empty">No tasks here</div>`;
+    body+=gs.length?gs.map(([g,l])=>{const all=S.tasks.filter(t=>t.g===g);return `<section class="grp"><div class="gh">${gi(g)}<b>${esc(g)}</b><span class="c">${all.filter(t=>DN(t.st)).length} of ${all.length} done</span></div>${[...l].sort((a,b)=>(DN(a.st))-(DN(b.st))).map(taskItem).join("")}</section>`;}).join(""):`<div class="grp empty">No tasks here</div>`;
     if(canEdit)body+=adding?`<div class="adf"><b>New task</b><label class="ed"><span style="font-size:12.5px;color:#6a6277">Task</span><input class="fld" id="nt-n" placeholder="Task name"></label>
       <div class="row"><select class="ssel" id="nt-g">${S.groups.map(g=>`<option ${g==="Ad-hoc"?"selected":""}>${esc(g)}</option>`).join("")}</select><input class="fld" id="nt-d" placeholder="Due, e.g. 30 Dec"></div>
       <select class="ssel" id="nt-s">${TST.map(s=>`<option>${s}</option>`).join("")}</select>
@@ -270,7 +271,7 @@ scr.addEventListener("click",e=>{
   const del=q("[data-del]");if(del){const t=S.tasks.find(x=>x.id===del.dataset.del);if(t&&confirm(`Delete "${t.n}"?`)){S.tasks=S.tasks.filter(x=>x!==t);markDirty();}return;}
   const fl=e.target.closest("[data-fl]");if(fl){f=+fl.dataset.fl;draw();return;}
   const tb=e.target.closest("[data-tb]");if(tb){tab=+tb.dataset.tb;open.clear();draw();scr.scrollTop=0;return;}
-  const rb=e.target.closest(".it>.rb");if(rb){const it=rb.parentElement,k=it.dataset.k;open.has(k)?open.delete(k):open.add(k);it.classList.toggle("open");rb.setAttribute("aria-expanded",open.has(k));}
+  const rb=e.target.closest(".it>.rb");if(rb&&!rb.hasAttribute("data-nx")){const it=rb.parentElement,k=it.dataset.k;open.has(k)?open.delete(k):open.add(k);it.classList.toggle("open");rb.setAttribute("aria-expanded",open.has(k));}
 });
 function apply(el){
   if(el.dataset.t){const t=S.tasks.find(x=>x.id===el.dataset.t);if(!t)return;
