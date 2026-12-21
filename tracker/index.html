@@ -206,7 +206,7 @@ function taskItem(t){const pts=t.pts||[],dn=pts.filter(p=>p.done).length,k=t.id,
     ${canEdit?`<label>Task<input class="fld" data-t="${k}" data-f="n" value="${esc(t.n)}"></label><label>Group<select class="ssel" data-t="${k}" data-f="g">${S.groups.map(g=>`<option ${g===t.g?"selected":""}>${esc(g)}</option>`).join("")}</select></label>`:""}
     <label>Status<select class="ssel" data-t="${k}" data-f="st" ${dis}>${TST.map(s=>`<option ${s===t.st?"selected":""}>${s}</option>`).join("")}</select></label>
     <label>Due date<input class="fld" data-t="${k}" data-f="due" value="${esc(t.due)}" placeholder="e.g. 30 Dec" ${dis}></label>
-    <label>Action<textarea class="fld" data-t="${k}" data-f="note" placeholder="What happens next" ${dis}>${esc(t.note)}</textarea></label></div>
+    <label>Action<textarea class="fld" data-t="${k}" data-f="note" placeholder="-" ${dis}>${esc(t.note)}</textarea></label></div>
     ${pts.length?`<div class="ck"><div style="font-weight:600;padding-top:6px">Details ${dn} of ${pts.length} done</div><div class="prog"><i style="width:${dn/pts.length*100}%"></i></div>
       ${pts.map((p,j)=>`<div class="ptr"><label class="${p.done?"y":""}"><input type="checkbox" data-t="${k}" data-p="${j}" ${p.done?"checked":""} ${dis}><span>${esc(p.t)}</span>${p.due?`<small>${esc(p.due)}</small>`:""}</label>${canEdit?`<button class="xb" data-rmp="${k}:${j}" aria-label="Remove detail">×</button>`:""}</div>`).join("")}</div>`:""}
     ${canEdit?`<div class="adp"><input class="fld" id="np-${k}" placeholder="Add a detail"><button class="btn ghost" data-adp="${k}">Add</button></div><div style="margin-top:12px"><button class="btn red" data-del="${k}">Delete task</button></div>`:""}
@@ -217,8 +217,8 @@ function coItem(c,ci){const s=coStats(c),k="c"+ci,o=open.has(k),dis=canEdit?"":"
    <span class="nm"><b>${esc(c.name)}</b><span>${s.R} of ${s.A} items received</span><span class="ws6" aria-hidden="true">${s.wss.map(x=>`<i style="--c:${C[x.s]}"></i>`).join("")}</span></span>${I("chev","i chev")}</button>
    <div class="dt"><div>${c.items.map((it,j)=>`<div class="iw"><span>${esc(it.ws)}${it.item!=="Full submission"&&it.item!=="All levels"?`<small>${esc(it.item)}</small>`:""}</span>
       <select class="ssel" data-c="${ci}" data-i="${j}" aria-label="${esc(it.ws)} status" ${dis}>${IST.map(x=>`<option ${x===it.st?"selected":""}>${x}</option>`).join("")}</select></div>`).join("")}</div>
-    <div class="ed" style="margin-top:10px"><label>Note<textarea class="fld" data-c="${ci}" data-f="note" ${dis}>${esc(c.note)}</textarea></label>
-    <label>Next action<textarea class="fld" data-c="${ci}" data-f="act" ${dis}>${esc(c.act)}</textarea></label></div></div></div>`;}
+    <div class="ed" style="margin-top:10px"><label>Note<textarea class="fld" data-c="${ci}" data-f="note" placeholder="-" ${dis}>${esc(c.note)}</textarea></label>
+    <label>Next action<textarea class="fld" data-c="${ci}" data-f="act" placeholder="-" ${dis}>${esc(c.act)}</textarea></label></div></div></div>`;}
 const TB=[["Tasks","list","Team tasks"],["Right Size","target","Right Size"],["Hiring budget","wallet","Hiring budget"]];
 function draw(){
   const scr=document.getElementById("scr"),y=scr.scrollTop;
