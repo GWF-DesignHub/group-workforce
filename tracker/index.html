@@ -207,11 +207,11 @@ function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit||canTeam?"":"disa
     <div class="ed" style="margin-top:10px"><label>Note<textarea class="fld" data-b="${bi}" data-f="note" placeholder="-" ${dis}>${esc(b.note)}</textarea></label></div></div></div>`;}
 let tab=0,f=0,rn=null;const open=new Set();
 function stamp(){const d=new Date(S.updated||Date.now());return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
-function taskItem(t){const pts=t.pts||[],dn=pts.filter(p=>p.done).length,k=t.id,o=open.has(k),dis=canEdit?"":"disabled",tdis=canEdit||canTeam?"":"disabled",ex=canEdit||pts.length;
+function taskItem(t){const pts=(t.hd&&!canEdit)?[]:(t.pts||[]),dn=pts.filter(p=>p.done).length,k=t.id,o=open.has(k),dis=canEdit?"":"disabled",tdis=canEdit||canTeam?"":"disabled",ex=canEdit||pts.length;
   return `<div class="it ${o?"open":""} ${DN(t.st)?"dn":""}" data-k="${k}"><div class="rb" role="button" tabindex="0" aria-expanded="${o}" ${ex?"":"data-nx"}><span class="dot" style="--c:${C[t.st]}"></span>
    <span class="nm"><b>${esc(t.n)}</b><span>${when(t)}</span></span>${canSt()?`<label class="pill psel" style="--c:${C[t.st]||"#8A8494"}">${esc(t.st)}<i class="car">▾</i><select class="pov" data-t="${k}" data-f="st" aria-label="Change status">${(isAp(t)?AST:TST).map(s=>`<option ${s===t.st?"selected":""}>${s}</option>`).join("")}</select></label>`:pill(t.st)}${ex?I("chev","i chev"):`<span style="width:18px;flex:none"></span>`}</div>
    <div class="dt">${canEdit?`<div class="ed">
-    ${canEdit?`<label>Task<input class="fld" data-t="${k}" data-f="n" value="${esc(t.n)}"></label><label>Group<select class="ssel" data-t="${k}" data-f="g">${S.groups.map(g=>`<option ${g===t.g?"selected":""}>${esc(g)}</option>`).join("")}</select></label>`:""}
+    ${canEdit?`<label>Task<input class="fld" data-t="${k}" data-f="n" value="${esc(t.n)}"></label><label>Group<select class="ssel" data-t="${k}" data-f="g">${S.groups.map(g=>`<option ${g===t.g?"selected":""}>${esc(g)}</option>`).join("")}</select></label>${(t.pts||[]).length?`<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#1d1230"><input type="checkbox" data-t="${k}" data-f="hd" ${t.hd?"":"checked"} style="width:22px;height:22px;accent-color:#4F008C">Show details on the WhatsApp link</label>`:""}`:""}
     <label>Status<select class="ssel" data-t="${k}" data-f="st" ${dis}>${(isAp(t)?AST:TST).map(s=>`<option ${s===t.st?"selected":""}>${s}</option>`).join("")}</select></label>
     <label>Due date<input class="fld" data-t="${k}" data-f="due" value="${esc(t.due)}" placeholder="e.g. 30 Dec" ${dis}></label>
     <label>Action<textarea class="fld" data-t="${k}" data-f="note" placeholder="-" ${dis}>${esc(t.note)}</textarea></label></div>`:""}
@@ -291,7 +291,7 @@ function apply(el){
   else if(!canEdit&&canTeam&&el.dataset.b){const b=S.bud[+el.dataset.b];OPS.push({bu:b.name,f:el.dataset.f,v:el.dataset.f==="note"?el.value.trim():el.value});}
   else if(!canEdit){if(!canTeam||!el.dataset.t)return;const tt=S.tasks.find(x=>x.id===el.dataset.t);if(!tt)return;OPS.push(el.dataset.p!==undefined?{id:tt.id,pt:tt.pts[+el.dataset.p].t,v:el.checked}:{id:tt.id,f:"st",v:el.value});}
   if(el.dataset.t){const t=S.tasks.find(x=>x.id===el.dataset.t);if(!t)return;
-    if(el.dataset.p!==undefined){t.pts[+el.dataset.p].done=el.checked;}else{t[el.dataset.f]=el.value.trim();}}
+    if(el.dataset.p!==undefined){t.pts[+el.dataset.p].done=el.checked;}else if(el.dataset.f==="hd"){t.hd=!el.checked;}else{t[el.dataset.f]=el.value.trim();}}
   else if(el.dataset.c){const c=S.cos[+el.dataset.c];if(el.dataset.i!==undefined)c.items[+el.dataset.i].st=el.value;else c[el.dataset.f]=el.value.trim();}
   else if(el.dataset.b){const b=S.bud[+el.dataset.b];b[el.dataset.f]=el.dataset.f==="note"?el.value.trim():el.value;}
   else return;
