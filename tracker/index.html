@@ -132,6 +132,7 @@ textarea.fld{resize:vertical;min-height:60px}
 .pad{padding-bottom:24px}
 .tbar{grid-template-columns:repeat(3,1fr)}.tbar button{flex-direction:column;gap:3px;min-height:54px;font-size:12.5px}
 .ws6.w3{grid-template-columns:repeat(3,1fr)}.bn2{display:block;font-style:normal;font-size:12.5px;color:#6b6575;margin-top:6px;line-height:1.35}
+.it.dn>.rb{opacity:.45}.it.dn.open>.rb{opacity:.7}
 </style>
 <style>
 .svb{position:sticky;bottom:96px;margin:0 auto -60px;z-index:7;display:flex;justify-content:center;pointer-events:none}
@@ -199,7 +200,7 @@ function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit?"":"disabled";
 let tab=0,f=0;const open=new Set();
 function stamp(){const d=new Date(S.updated||Date.now());return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
 function taskItem(t){const pts=t.pts||[],dn=pts.filter(p=>p.done).length,k=t.id,o=open.has(k),dis=canEdit?"":"disabled";
-  return `<div class="it ${o?"open":""}" data-k="${k}"><button class="rb" aria-expanded="${o}"><span class="dot" style="--c:${C[t.st]}"></span>
+  return `<div class="it ${o?"open":""} ${t.st==="Done"?"dn":""}" data-k="${k}"><button class="rb" aria-expanded="${o}"><span class="dot" style="--c:${C[t.st]}"></span>
    <span class="nm"><b>${esc(t.n)}</b><span>${when(t)}</span></span>${pill(t.st)}${I("chev","i chev")}</button>
    <div class="dt"><div class="ed">
     ${canEdit?`<label>Task<input class="fld" data-t="${k}" data-f="n" value="${esc(t.n)}"></label><label>Group<select class="ssel" data-t="${k}" data-f="g">${S.groups.map(g=>`<option ${g===t.g?"selected":""}>${esc(g)}</option>`).join("")}</select></label>`:""}
@@ -228,7 +229,7 @@ function draw(){
   if(tab===0){
     body+=`<div class="fch">${F.map((x,i)=>`<button data-fl="${i}" aria-pressed="${i===f}">${I(x[1])}${x[0]} ${S.tasks.filter(x[2]).length}</button>`).join("")}</div><div class="pad">`;
     const gs=S.groups.map(g=>[g,S.tasks.filter(t=>t.g===g&&F[f][2](t))]).filter(x=>x[1].length);
-    body+=gs.length?gs.map(([g,l])=>{const all=S.tasks.filter(t=>t.g===g);return `<section class="grp"><div class="gh">${gi(g)}<b>${esc(g)}</b><span class="c">${all.filter(t=>t.st==="Done").length} of ${all.length} done</span></div>${l.map(taskItem).join("")}</section>`;}).join(""):`<div class="grp empty">No tasks here</div>`;
+    body+=gs.length?gs.map(([g,l])=>{const all=S.tasks.filter(t=>t.g===g);return `<section class="grp"><div class="gh">${gi(g)}<b>${esc(g)}</b><span class="c">${all.filter(t=>t.st==="Done").length} of ${all.length} done</span></div>${[...l].sort((a,b)=>(a.st==="Done")-(b.st==="Done")).map(taskItem).join("")}</section>`;}).join(""):`<div class="grp empty">No tasks here</div>`;
     if(canEdit)body+=adding?`<div class="adf"><b>New task</b><label class="ed"><span style="font-size:12.5px;color:#6a6277">Task</span><input class="fld" id="nt-n" placeholder="Task name"></label>
       <div class="row"><select class="ssel" id="nt-g">${S.groups.map(g=>`<option ${g==="Ad-hoc"?"selected":""}>${esc(g)}</option>`).join("")}</select><input class="fld" id="nt-d" placeholder="Due, e.g. 30 Dec"></div>
       <select class="ssel" id="nt-s">${TST.map(s=>`<option>${s}</option>`).join("")}</select>
