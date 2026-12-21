@@ -306,7 +306,8 @@ async function save(){if(!canEdit||saving)return false;saving=true;draw();let ok
   saving=false;draw();return ok;}
 window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue="";}});
 draw();
-(async()=>{try{const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});BOX=await r.json();}catch(e){toast("Couldn't load. Check your internet");return;}
+(async()=>{try{BOX=null;try{const r=await fetch(API+"?ref=main&t="+Date.now(),{headers:{"Accept":"application/vnd.github.raw+json"},cache:"no-store"});if(r.ok){const j=await r.json();if(j&&j.ct)BOX=j;}}catch(e){}
+    if(!BOX){const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});BOX=await r.json();}}catch(e){toast("Couldn't load. Check your internet");return;}
   const pw=localStorage.getItem(PWK);if(pw&&await tryPass(pw,true)&&EDIT&&localStorage.getItem(KEY))unlock();})();
 }
 </script>
