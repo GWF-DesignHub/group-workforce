@@ -1,1 +1,856 @@
-{"cos":[{"act":"Reminder on Workload, OpEx, and GM and below structure","items":[{"due":"6 Aug","item":"Revenue","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"OpEx","st":"Pending","ws":"Business plan"},{"due":"6 Aug","item":"Manpower cost","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"All levels","st":"Partially received","ws":"Structure"},{"due":"6 Aug","item":"All levels","st":"Partially received","ws":"Mandate"},{"due":"6 Aug","item":"Full submission","st":"Received","ws":"Structure changes"},{"due":"13 Aug","item":"Full submission","st":"Received","ws":"Employee mapping"},{"due":"24 Sep","item":"Full submission","st":"Pending","ws":"Workload volume"}],"name":"Center3","note":"Missing OpEx F"},{"act":"-","items":[{"due":"6 Aug","item":"Revenue","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"OpEx","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"Manpower cost","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"All levels","st":"Received","ws":"Structure"},{"due":"6 Aug","item":"All levels","st":"Received","ws":"Mandate"},{"due":"6 Aug","item":"Full submission","st":"Received","ws":"Structure changes"},{"due":"13 Aug","item":"Full submission","st":"Needs adjustment","ws":"Employee mapping"},{"due":"24 Sep","item":"Full submission","st":"Pending","ws":"Workload volume"}],"name":"Channels","note":"Missing 2029 F, Sent an inquiry about Employee Mapping"},{"act":"Reminder on Employee Mapping and Workload, Need new structure","items":[{"due":"6 Aug","item":"Revenue","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"OpEx","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"Manpower cost","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"All levels","st":"Needs confirmation","ws":"Structure"},{"due":"6 Aug","item":"All levels","st":"Needs confirmation","ws":"Mandate"},{"due":"6 Aug","item":"Full submission","st":"Received","ws":"Structure changes"},{"due":"13 Aug","item":"Full submission","st":"Pending","ws":"Employee mapping"},{"due":"24 Sep","item":"Full submission","st":"Pending","ws":"Workload volume"}],"name":"Iotsquared","note":"Missing 2029 F"},{"act":"Request a consolidated workload","items":[{"due":"6 Aug","item":"Revenue","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"OpEx","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"Manpower cost","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"All levels","st":"Received","ws":"Structure"},{"due":"6 Aug","item":"All levels","st":"Received","ws":"Mandate"},{"due":"6 Aug","item":"Full submission","st":"Received","ws":"Structure changes"},{"due":"13 Aug","item":"Full submission","st":"Received","ws":"Employee mapping"},{"due":"24 Sep","item":"Full submission","st":"Needs adjustment","ws":"Workload volume"}],"name":"SCCC","note":"Missing MP Cost F"},{"act":"-","items":[{"due":"6 Aug","item":"Revenue","st":"Pending","ws":"Business plan"},{"due":"6 Aug","item":"OpEx","st":"Pending","ws":"Business plan"},{"due":"6 Aug","item":"Manpower cost","st":"Pending","ws":"Business plan"},{"due":"6 Aug","item":"All levels","st":"Pending","ws":"Structure"},{"due":"6 Aug","item":"All levels","st":"Pending","ws":"Mandate"},{"due":"6 Aug","item":"Full submission","st":"Pending","ws":"Structure changes"},{"due":"13 Aug","item":"Full submission","st":"Pending","ws":"Employee mapping"},{"due":"24 Sep","item":"Full submission","st":"Pending","ws":"Workload volume"}],"name":"Sirar","note":"Subsidiary Feedback: Will start in September 2026"},{"act":"Meeting This week","items":[{"due":"6 Aug","item":"Revenue","st":"Pending","ws":"Business plan"},{"due":"6 Aug","item":"OpEx","st":"Pending","ws":"Business plan"},{"due":"6 Aug","item":"Manpower cost","st":"Pending","ws":"Business plan"},{"due":"6 Aug","item":"All levels","st":"Pending","ws":"Structure"},{"due":"6 Aug","item":"All levels","st":"Pending","ws":"Mandate"},{"due":"6 Aug","item":"Full submission","st":"Pending","ws":"Structure changes"},{"due":"13 Aug","item":"Full submission","st":"Pending","ws":"Employee mapping"},{"due":"24 Sep","item":"Full submission","st":"Pending","ws":"Workload volume"}],"name":"Solutions","note":""},{"act":"Reminder on Workload and OpEx and Revenue","items":[{"due":"6 Aug","item":"Revenue","st":"Pending","ws":"Business plan"},{"due":"6 Aug","item":"OpEx","st":"Pending","ws":"Business plan"},{"due":"6 Aug","item":"Manpower cost","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"All levels","st":"Received","ws":"Structure"},{"due":"6 Aug","item":"All levels","st":"Received","ws":"Mandate"},{"due":"6 Aug","item":"Full submission","st":"Received","ws":"Structure changes"},{"due":"13 Aug","item":"Full submission","st":"Received","ws":"Employee mapping"},{"due":"24 Sep","item":"Full submission","st":"Pending","ws":"Workload volume"}],"name":"Specialized","note":"Missing Revenue and OpEx"},{"act":"","items":[{"due":"6 Aug","item":"Revenue","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"OpEx","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"Manpower cost","st":"Received","ws":"Business plan"},{"due":"6 Aug","item":"All levels","st":"Received","ws":"Structure"},{"due":"6 Aug","item":"All levels","st":"Received","ws":"Mandate"},{"due":"6 Aug","item":"Full submission","st":"Not applicable","ws":"Structure changes"},{"due":"13 Aug","item":"Full submission","st":"Received","ws":"Employee mapping"},{"due":"24 Sep","item":"Full submission","st":"Received","ws":"Workload volume"}],"name":"stc Bahrain","note":""},{"act":"","items":[{"due":"","item":"","st":"No status recorded","ws":""}],"name":"stc Bank","note":""},{"act":"Meeting This week","items":[{"due":"6 Aug","item":"Revenue","st":"Pending","ws":"Business plan"},{"due":"6 Aug","item":"OpEx","st":"Pending","ws":"Business plan"},{"due":"6 Aug","item":"Manpower cost","st":"Pending","ws":"Business plan"},{"due":"6 Aug","item":"All levels","st":"Pending","ws":"Structure"},{"due":"6 Aug","item":"All levels","st":"Pending","ws":"Mandate"},{"due":"6 Aug","item":"Full submission","st":"Pending","ws":"Structure changes"},{"due":"13 Aug","item":"Full submission","st":"Pending","ws":"Employee mapping"},{"due":"24 Sep","item":"Full submission","st":"Pending","ws":"Workload volume"}],"name":"stc Kuwait","note":""}],"groups":["Right Size","Projects","Monthly reporting","Year-end reporting","Workforce report","Ad-hoc"],"tasks":[{"due":"","g":"Right Size","id":"t0","n":"Group Workforce Right Size","note":"","pts":[],"st":"Delayed"},{"due":"","g":"Right Size","id":"t1","n":"GCHRO endorsement","note":"","pts":[],"st":"Not started"},{"due":"30 Oct","g":"Projects","id":"t2","n":"Workforce Report Automation","note":"Initial version","pts":[{"done":false,"due":"","t":"Excel: Group workforce data (actual, in and out)"},{"done":false,"due":"","t":"Excel: Transfer"},{"done":false,"due":"","t":"Excel: Secondee"},{"done":false,"due":"","t":"Excel: Attrition analysis"},{"done":false,"due":"","t":"Excel: Phone View"},{"done":false,"due":"","t":"Excel: Strategic views"},{"done":false,"due":"","t":"Excel: ExCom"},{"done":false,"due":"","t":"Excel: NRC"},{"done":false,"due":"","t":"GCEO report and attrition click"}],"st":"In progress"},{"due":"3 Nov","g":"Projects","id":"t3","n":"Group Workforce Engine","note":"","pts":[{"done":false,"due":"","t":"Policy and procedure"}],"st":"In progress"},{"due":"","g":"Monthly reporting","id":"t4","n":"Jan to Oct 2026 reports","note":"","pts":[],"st":"Done"},{"due":"30 Dec","g":"Monthly reporting","id":"t5","n":"November 2026 reports","note":"","pts":[{"done":false,"due":"30 Dec","t":"GCEO report"}],"st":"In progress"},{"due":"31 Jan","g":"Year-end reporting","id":"t6","n":"Annual report 2026","note":"","pts":[],"st":"Not started"},{"due":"","g":"Year-end reporting","id":"t7","n":"Q3 reporting","note":"","pts":[{"done":true,"due":"18 Oct","t":"Sep Group Workforce Report"},{"done":true,"due":"20 Oct","t":"Sep Transfer and Secondee Report"},{"done":true,"due":"21 Oct","t":"Sep GCEO Report"},{"done":true,"due":"22 Oct","t":"Sep Phone View"},{"done":true,"due":"25 Oct","t":"Strategy execution index"},{"done":true,"due":"25 Oct","t":"PPL Index Q3"},{"done":true,"due":"25 Oct","t":"National Employment Plan (detailed)"},{"done":true,"due":"26 Oct","t":"NRC Q3"},{"done":true,"due":"Last week of Oct","t":"Sep Strategic Dashboard"},{"done":true,"due":"Last week of Oct","t":"Sep Sub Dashboard"},{"done":true,"due":"3 Nov","t":"ExCom Q3"}],"st":"Done"},{"due":"Oct","g":"Workforce report","id":"t8","n":"Solutions’ sub data slide","note":"","pts":[],"st":"Done"},{"due":"","g":"Workforce report","id":"t9","n":"Subsidiary cost","note":"","pts":[],"st":"Not started"},{"due":"8 Oct","g":"Ad-hoc","id":"t10","n":"Building IoT and Sirar","note":"","pts":[],"st":"Done"}],"updated":"2026-12-21T14:29:08.675Z","bud":[{"name":"stc KSA","fc":"Received","bg":"Received","hp":"Pending","note":"2026 YE forecast shared in chat (no file); 2027 budget from HR envelope file","ex":false},{"name":"Channels","fc":"Received","bg":"Received","hp":"Received","note":"","ex":false},{"name":"Solutions","fc":"Received","bg":"Received","hp":"Pending","note":"","ex":false},{"name":"Sirar","fc":"Received","bg":"Received","hp":"Pending","note":"2026 YE forecast received as a total only (20 Dec), no account split","ex":false},{"name":"Specialized","fc":"Received","bg":"Received","hp":"Received","note":"","ex":false},{"name":"IoT Squared","fc":"Received","bg":"Received","hp":"Received","note":"Updated budget file 19 Dec, consolidated with MachinesTalk","ex":false},{"name":"SCCC","fc":"Received","bg":"Received","hp":"Not needed","note":"No positions planned for 2027 (confirmed 15 Dec)","ex":false},{"name":"Center3","fc":"Received","bg":"Received","hp":"Pending","note":"Only the 2026 hiring plan received","ex":false},{"name":"stc Bahrain","fc":"Received","bg":"Received","hp":"Pending","note":"Operating Model vacancies for 2027 mentioned; hiring plan not received","ex":false},{"name":"stc Kuwait","fc":"Pending","bg":"Pending","hp":"Pending","note":"No files received","ex":false},{"name":"stc Bank","fc":"Pending","bg":"Pending","hp":"Pending","note":"","ex":true}]}
+{
+"cos": [
+{
+"act": "Reminder on Workload, OpEx, and GM and below structure",
+"items": [
+{
+"due": "6 Aug",
+"item": "Revenue",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "OpEx",
+"st": "Pending",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "Manpower cost",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Partially received",
+"ws": "Structure"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Partially received",
+"ws": "Mandate"
+},
+{
+"due": "6 Aug",
+"item": "Full submission",
+"st": "Received",
+"ws": "Structure changes"
+},
+{
+"due": "13 Aug",
+"item": "Full submission",
+"st": "Received",
+"ws": "Employee mapping"
+},
+{
+"due": "24 Sep",
+"item": "Full submission",
+"st": "Pending",
+"ws": "Workload volume"
+}
+],
+"name": "Center3",
+"note": "Missing OpEx F"
+},
+{
+"act": "-",
+"items": [
+{
+"due": "6 Aug",
+"item": "Revenue",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "OpEx",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "Manpower cost",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Received",
+"ws": "Structure"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Received",
+"ws": "Mandate"
+},
+{
+"due": "6 Aug",
+"item": "Full submission",
+"st": "Received",
+"ws": "Structure changes"
+},
+{
+"due": "13 Aug",
+"item": "Full submission",
+"st": "Needs adjustment",
+"ws": "Employee mapping"
+},
+{
+"due": "24 Sep",
+"item": "Full submission",
+"st": "Pending",
+"ws": "Workload volume"
+}
+],
+"name": "Channels",
+"note": "Missing 2029 F, Sent an inquiry about Employee Mapping"
+},
+{
+"act": "Reminder on Employee Mapping and Workload, Need new structure",
+"items": [
+{
+"due": "6 Aug",
+"item": "Revenue",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "OpEx",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "Manpower cost",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Needs confirmation",
+"ws": "Structure"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Needs confirmation",
+"ws": "Mandate"
+},
+{
+"due": "6 Aug",
+"item": "Full submission",
+"st": "Received",
+"ws": "Structure changes"
+},
+{
+"due": "13 Aug",
+"item": "Full submission",
+"st": "Received",
+"ws": "Employee mapping"
+},
+{
+"due": "24 Sep",
+"item": "Full submission",
+"st": "Received",
+"ws": "Workload volume"
+}
+],
+"name": "Iotsquared",
+"note": "Missing 2029 F"
+},
+{
+"act": "Request a consolidated workload",
+"items": [
+{
+"due": "6 Aug",
+"item": "Revenue",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "OpEx",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "Manpower cost",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Received",
+"ws": "Structure"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Received",
+"ws": "Mandate"
+},
+{
+"due": "6 Aug",
+"item": "Full submission",
+"st": "Received",
+"ws": "Structure changes"
+},
+{
+"due": "13 Aug",
+"item": "Full submission",
+"st": "Received",
+"ws": "Employee mapping"
+},
+{
+"due": "24 Sep",
+"item": "Full submission",
+"st": "Needs adjustment",
+"ws": "Workload volume"
+}
+],
+"name": "SCCC",
+"note": "Missing MP Cost F"
+},
+{
+"act": "-",
+"items": [
+{
+"due": "6 Aug",
+"item": "Revenue",
+"st": "Pending",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "OpEx",
+"st": "Pending",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "Manpower cost",
+"st": "Pending",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Received",
+"ws": "Structure"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Received",
+"ws": "Mandate"
+},
+{
+"due": "6 Aug",
+"item": "Full submission",
+"st": "Pending",
+"ws": "Structure changes"
+},
+{
+"due": "13 Aug",
+"item": "Full submission",
+"st": "Received",
+"ws": "Employee mapping"
+},
+{
+"due": "24 Sep",
+"item": "Full submission",
+"st": "Received",
+"ws": "Workload volume"
+}
+],
+"name": "Sirar",
+"note": "Subsidiary Feedback: Will start in September 2026"
+},
+{
+"act": "Meeting This week",
+"items": [
+{
+"due": "6 Aug",
+"item": "Revenue",
+"st": "Pending",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "OpEx",
+"st": "Pending",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "Manpower cost",
+"st": "Pending",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Pending",
+"ws": "Structure"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Pending",
+"ws": "Mandate"
+},
+{
+"due": "6 Aug",
+"item": "Full submission",
+"st": "Pending",
+"ws": "Structure changes"
+},
+{
+"due": "13 Aug",
+"item": "Full submission",
+"st": "Received",
+"ws": "Employee mapping"
+},
+{
+"due": "24 Sep",
+"item": "Full submission",
+"st": "Received",
+"ws": "Workload volume"
+}
+],
+"name": "Solutions",
+"note": ""
+},
+{
+"act": "Reminder on Workload and OpEx and Revenue",
+"items": [
+{
+"due": "6 Aug",
+"item": "Revenue",
+"st": "Pending",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "OpEx",
+"st": "Pending",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "Manpower cost",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Received",
+"ws": "Structure"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Received",
+"ws": "Mandate"
+},
+{
+"due": "6 Aug",
+"item": "Full submission",
+"st": "Received",
+"ws": "Structure changes"
+},
+{
+"due": "13 Aug",
+"item": "Full submission",
+"st": "Received",
+"ws": "Employee mapping"
+},
+{
+"due": "24 Sep",
+"item": "Full submission",
+"st": "Received",
+"ws": "Workload volume"
+}
+],
+"name": "Specialized",
+"note": "Missing Revenue and OpEx"
+},
+{
+"act": "",
+"items": [
+{
+"due": "6 Aug",
+"item": "Revenue",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "OpEx",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "Manpower cost",
+"st": "Received",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Received",
+"ws": "Structure"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Received",
+"ws": "Mandate"
+},
+{
+"due": "6 Aug",
+"item": "Full submission",
+"st": "Not applicable",
+"ws": "Structure changes"
+},
+{
+"due": "13 Aug",
+"item": "Full submission",
+"st": "Received",
+"ws": "Employee mapping"
+},
+{
+"due": "24 Sep",
+"item": "Full submission",
+"st": "Received",
+"ws": "Workload volume"
+}
+],
+"name": "stc Bahrain",
+"note": ""
+},
+{
+"act": "",
+"items": [
+{
+"due": "",
+"item": "",
+"st": "No status recorded",
+"ws": ""
+}
+],
+"name": "stc Bank",
+"note": ""
+},
+{
+"act": "Meeting This week",
+"items": [
+{
+"due": "6 Aug",
+"item": "Revenue",
+"st": "Pending",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "OpEx",
+"st": "Pending",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "Manpower cost",
+"st": "Pending",
+"ws": "Business plan"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Pending",
+"ws": "Structure"
+},
+{
+"due": "6 Aug",
+"item": "All levels",
+"st": "Pending",
+"ws": "Mandate"
+},
+{
+"due": "6 Aug",
+"item": "Full submission",
+"st": "Pending",
+"ws": "Structure changes"
+},
+{
+"due": "13 Aug",
+"item": "Full submission",
+"st": "Pending",
+"ws": "Employee mapping"
+},
+{
+"due": "24 Sep",
+"item": "Full submission",
+"st": "Pending",
+"ws": "Workload volume"
+}
+],
+"name": "stc Kuwait",
+"note": ""
+}
+],
+"groups": [
+"Right Size",
+"Projects",
+"Monthly reporting",
+"Year-end reporting",
+"Workforce report",
+"Ad-hoc"
+],
+"tasks": [
+{
+"due": "",
+"g": "Right Size",
+"id": "t0",
+"n": "Group Workforce Right Size",
+"note": "",
+"pts": [],
+"st": "Delayed"
+},
+{
+"due": "",
+"g": "Right Size",
+"id": "t1",
+"n": "GCHRO endorsement",
+"note": "",
+"pts": [],
+"st": "Not started"
+},
+{
+"due": "30 Oct",
+"g": "Projects",
+"id": "t2",
+"n": "Workforce Report Automation",
+"note": "Initial version",
+"pts": [
+{
+"done": false,
+"due": "",
+"t": "Excel: Group workforce data (actual, in and out)"
+},
+{
+"done": false,
+"due": "",
+"t": "Excel: Transfer"
+},
+{
+"done": false,
+"due": "",
+"t": "Excel: Secondee"
+},
+{
+"done": false,
+"due": "",
+"t": "Excel: Attrition analysis"
+},
+{
+"done": false,
+"due": "",
+"t": "Excel: Phone View"
+},
+{
+"done": false,
+"due": "",
+"t": "Excel: Strategic views"
+},
+{
+"done": false,
+"due": "",
+"t": "Excel: ExCom"
+},
+{
+"done": false,
+"due": "",
+"t": "Excel: NRC"
+},
+{
+"done": false,
+"due": "",
+"t": "GCEO report and attrition click"
+}
+],
+"st": "In progress"
+},
+{
+"due": "3 Nov",
+"g": "Projects",
+"id": "t3",
+"n": "Group Workforce Engine",
+"note": "",
+"pts": [
+{
+"t": "Right Size",
+"due": "",
+"done": true
+},
+{
+"t": "Budget and Hiring Plan (MP Cost)",
+"due": "",
+"done": true
+},
+{
+"t": "Governance – Policy & Procedures",
+"due": "",
+"done": false
+},
+{
+"t": "Governance – Guidelines & Manual",
+"due": "",
+"done": true
+},
+{
+"t": "Calendar (in progress)",
+"due": "",
+"done": false
+},
+{
+"t": "Project Processes",
+"due": "",
+"done": false
+},
+{
+"t": "Year-End Report",
+"due": "30 Jan",
+"done": false
+}
+],
+"st": "In progress"
+},
+{
+"due": "",
+"g": "Monthly reporting",
+"id": "t4",
+"n": "Jan to Oct 2026 reports",
+"note": "",
+"pts": [],
+"st": "Done"
+},
+{
+"due": "30 Dec",
+"g": "Monthly reporting",
+"id": "t5",
+"n": "November 2026 reports",
+"note": "",
+"pts": [
+{
+"done": false,
+"due": "30 Dec",
+"t": "GCEO report"
+}
+],
+"st": "In progress"
+},
+{
+"due": "31 Jan",
+"g": "Year-end reporting",
+"id": "t6",
+"n": "Annual report 2026",
+"note": "",
+"pts": [],
+"st": "Not started"
+},
+{
+"due": "",
+"g": "Year-end reporting",
+"id": "t7",
+"n": "Q3 reporting",
+"note": "",
+"pts": [
+{
+"done": true,
+"due": "18 Oct",
+"t": "Sep Group Workforce Report"
+},
+{
+"done": true,
+"due": "20 Oct",
+"t": "Sep Transfer and Secondee Report"
+},
+{
+"done": true,
+"due": "21 Oct",
+"t": "Sep GCEO Report"
+},
+{
+"done": true,
+"due": "22 Oct",
+"t": "Sep Phone View"
+},
+{
+"done": true,
+"due": "25 Oct",
+"t": "Strategy execution index"
+},
+{
+"done": true,
+"due": "25 Oct",
+"t": "PPL Index Q3"
+},
+{
+"done": true,
+"due": "25 Oct",
+"t": "National Employment Plan (detailed)"
+},
+{
+"done": true,
+"due": "26 Oct",
+"t": "NRC Q3"
+},
+{
+"done": true,
+"due": "Last week of Oct",
+"t": "Sep Strategic Dashboard"
+},
+{
+"done": true,
+"due": "Last week of Oct",
+"t": "Sep Sub Dashboard"
+},
+{
+"done": true,
+"due": "3 Nov",
+"t": "ExCom Q3"
+}
+],
+"st": "Done"
+},
+{
+"due": "Oct",
+"g": "Workforce report",
+"id": "t8",
+"n": "Solutions’ sub data slide",
+"note": "",
+"pts": [],
+"st": "Done"
+},
+{
+"due": "",
+"g": "Workforce report",
+"id": "t9",
+"n": "Subsidiary cost",
+"note": "",
+"pts": [],
+"st": "Not started"
+},
+{
+"due": "8 Oct",
+"g": "Ad-hoc",
+"id": "t10",
+"n": "Building IoT and Sirar",
+"note": "",
+"pts": [],
+"st": "Done"
+}
+],
+"updated": "2026-12-21T14:31:09.313Z",
+"bud": [
+{
+"name": "stc KSA",
+"fc": "Received",
+"bg": "Received",
+"hp": "Pending",
+"note": "2026 YE forecast shared in chat (no file); 2027 budget from HR envelope file",
+"ex": false
+},
+{
+"name": "Channels",
+"fc": "Received",
+"bg": "Received",
+"hp": "Received",
+"note": "",
+"ex": false
+},
+{
+"name": "Solutions",
+"fc": "Received",
+"bg": "Received",
+"hp": "Pending",
+"note": "",
+"ex": false
+},
+{
+"name": "Sirar",
+"fc": "Received",
+"bg": "Received",
+"hp": "Pending",
+"note": "2026 YE forecast received as a total only (20 Dec), no account split",
+"ex": false
+},
+{
+"name": "Specialized",
+"fc": "Received",
+"bg": "Received",
+"hp": "Received",
+"note": "",
+"ex": false
+},
+{
+"name": "IoT Squared",
+"fc": "Received",
+"bg": "Received",
+"hp": "Received",
+"note": "Updated budget file 19 Dec, consolidated with MachinesTalk",
+"ex": false
+},
+{
+"name": "SCCC",
+"fc": "Received",
+"bg": "Received",
+"hp": "Not needed",
+"note": "No positions planned for 2027 (confirmed 15 Dec)",
+"ex": false
+},
+{
+"name": "Center3",
+"fc": "Received",
+"bg": "Received",
+"hp": "Pending",
+"note": "Only the 2026 hiring plan received",
+"ex": false
+},
+{
+"name": "stc Bahrain",
+"fc": "Received",
+"bg": "Received",
+"hp": "Pending",
+"note": "Operating Model vacancies for 2027 mentioned; hiring plan not received",
+"ex": false
+},
+{
+"name": "stc Kuwait",
+"fc": "Pending",
+"bg": "Pending",
+"hp": "Pending",
+"note": "No files received",
+"ex": false
+},
+{
+"name": "stc Bank",
+"fc": "Pending",
+"bg": "Pending",
+"hp": "Pending",
+"note": "",
+"ex": true
+}
+]
+}
