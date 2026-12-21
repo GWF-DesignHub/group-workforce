@@ -181,7 +181,7 @@ function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit?"":"disabled";
   return `<div class="co it ${o?"open":""}" data-k="${k}"><button class="rb" aria-expanded="${o}"><span class="ring" style="--p:${pct}"><b>${ok}/${n}</b></span>
    <span class="nm"><b>${esc(b.name)}</b><span>${ok} of ${n} items received</span><span class="ws6 w3" aria-hidden="true">${BIT.map(x=>`<i style="--c:${C[b[x[0]]]}"></i>`).join("")}</span></span>${I("chev","i chev")}</button>
    <div class="dt"><div>${BIT.map(x=>`<div class="iw"><span>${x[1]}</span><select class="ssel" data-b="${bi}" data-f="${x[0]}" aria-label="${x[1]} status" ${dis}>${x[2].map(s=>`<option ${s===b[x[0]]?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")}</div>
-    <div class="ed" style="margin-top:10px"><label>Note<textarea class="fld" data-b="${bi}" data-f="note" ${dis}>${esc(b.note)}</textarea></label></div></div></div>`;}
+    <div class="ed" style="margin-top:10px"><label>Note<textarea class="fld" data-b="${bi}" data-f="note" placeholder="-" ${dis}>${esc(b.note)}</textarea></label></div></div></div>`;}
 let tab=0,f=0;const open=new Set();
 function stamp(){const d=new Date(S.updated||Date.now());return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
 function taskItem(t){const pts=t.pts||[],dn=pts.filter(p=>p.done).length,k=t.id,o=open.has(k),dis=canEdit?"":"disabled";
