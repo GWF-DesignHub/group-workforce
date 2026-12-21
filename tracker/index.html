@@ -136,6 +136,7 @@ textarea.fld{resize:vertical;min-height:60px}
 .grp .it .nm b{font-size:14.5px;font-weight:500;color:#2b2140}.grp .it .nm span{font-size:12px;margin-top:1px}
 .grp .it .pill{font-size:11.5px;font-weight:600}
 .gh{border:0;padding:14px 14px 6px}.gh b{font-size:19px;font-weight:800}.grp .it{position:relative;border:0!important}.grp .it>.rb{padding-left:44px;min-height:50px}.grp .it::before{content:"";position:absolute;left:30px;top:0;bottom:0;border-left:2px solid #e3dcef}.grp .it:last-child::before{bottom:auto;height:28px}.grp .it>.rb .dot{position:absolute;left:25px;top:22px;width:12px;height:12px;border:2px solid #fff}.grp{padding-bottom:6px}.grp .it .dt{padding-left:44px}
+.gct{display:flex;gap:4px;margin-left:auto}.gct button{width:34px;height:34px;border-radius:10px;border:1px solid #e5e5ea;background:#fff;color:#4F008C;font-size:14px;cursor:pointer}
 .it.dn>.rb{opacity:.45}.it.dn.open>.rb{opacity:.7}
 </style>
 <style>
@@ -169,7 +170,7 @@ const P={list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',ta
  chev:'<path d="m9 6 6 6-6 6"/>',wallet:'<path d="M3 7a2 2 0 0 1 2-2h13v4"/><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M16 13.5h2"/>',building:'<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/>'};
 const I=(n,c="i")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const GI={"Right Size":["target","#4F008C"],"Projects":["layers","#2A56C6"],"Monthly reporting":["cal","#0B7A8A"],"Year-end reporting":["calc","#C25A00"],"Workforce report":["file","#8A5CC9"],"Ad-hoc":["bolt","#FF375E"],"2027 Budget and Hiring Plans":["wallet","#0F9A62"]};
-const gi=g=>{const x=GI[g]||["list","#4F008C"];return `<span class="gi" style="--c:${x[1]}">${I(x[0])}</span>`;};
+const gi=g=>{const x=GI[g]||(S.gicon&&S.gicon[g])||["list","#4F008C"];return `<span class="gi" style="--c:${x[1]}">${I(x[0])}</span>`;};
 const C={"Received":"#0F9A62","Done":"#0F9A62","Pending":"#C98400","Not received":"#C98400","Partially received":"#2A56C6","Partial":"#2A56C6","In progress":"#C98400","Needs adjustment":"#C21E45","Needs escalation":"#C21E45","Needs confirmation":"#0B7A8A","Under validation":"#0B7A8A","Finalizing":"#8A5CC9","Delayed":"#C25A00","On hold":"#7A7486","Not started":"#B3AEBB","Not applicable":"#B3AEBB","Obtained":"#0F9A62","Not obtained":"#C98400","Not needed":"#B3AEBB","Not submitted":"#C21E45"};
 const DN=s=>s==="Done"||s==="Obtained",AST=["Not obtained","Obtained"],isAp=t=>/endorse|approv|confirm/i.test(t.n);
 const TST=["Not started","In progress","Under validation","Finalizing","Delayed","Needs escalation","On hold","Done"];
@@ -202,7 +203,7 @@ function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit?"":"disabled";
    <span class="nm"><b>${esc(b.name)}</b><span>${ok} of ${n} items received</span><span class="ws6 w3" aria-hidden="true">${BIT.map(x=>`<i style="--c:${C[b[x[0]]]}"></i>`).join("")}</span></span>${I("chev","i chev")}</button>
    <div class="dt"><div>${BIT.map(x=>`<div class="iw"><span>${x[1]}</span><select class="ssel" data-b="${bi}" data-f="${x[0]}" aria-label="${x[1]} status" ${dis}>${x[2].map(s=>`<option ${s===b[x[0]]?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")}</div>
     <div class="ed" style="margin-top:10px"><label>Note<textarea class="fld" data-b="${bi}" data-f="note" placeholder="-" ${dis}>${esc(b.note)}</textarea></label></div></div></div>`;}
-let tab=0,f=0;const open=new Set();
+let tab=0,f=0,rn=null;const open=new Set();
 function stamp(){const d=new Date(S.updated||Date.now());return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
 function taskItem(t){const pts=t.pts||[],dn=pts.filter(p=>p.done).length,k=t.id,o=open.has(k),dis=canEdit?"":"disabled";
   return `<div class="it ${o?"open":""} ${DN(t.st)?"dn":""}" data-k="${k}"><button class="rb" aria-expanded="${o}" ${canEdit||pts.length?"":"data-nx"}><span class="dot" style="--c:${C[t.st]}"></span>
@@ -234,7 +235,7 @@ function draw(){
   if(tab===0){
     body+=`<div class="fch">${F.map((x,i)=>`<button data-fl="${i}" aria-pressed="${i===f}">${I(x[1])}${x[0]} ${S.tasks.filter(x[2]).length}</button>`).join("")}</div><div class="pad">`;
     const gs=S.groups.map(g=>[g,S.tasks.filter(t=>t.g===g&&F[f][2](t))]).filter(x=>x[1].length);
-    body+=gs.length?gs.map(([g,l])=>{const all=S.tasks.filter(t=>t.g===g);return `<section class="grp"><div class="gh">${gi(g)}<b>${esc(g)}</b><span class="c">${all.filter(t=>DN(t.st)).length} of ${all.length} done</span></div>${[...l].sort((a,b)=>(DN(a.st))-(DN(b.st))).map(taskItem).join("")}</section>`;}).join(""):`<div class="grp empty">No tasks here</div>`;
+    body+=gs.length?gs.map(([g,l])=>{const all=S.tasks.filter(t=>t.g===g);return `<section class="grp"><div class="gh">${gi(g)}${canEdit&&rn===g?`<input class="fld" id="rn-in" value="${esc(g)}" style="flex:1"><button class="btn" data-rns>Save</button>`:`<b>${esc(g)}</b>${canEdit?`<span class="gct"><button data-gmv="-1:${S.groups.indexOf(g)}" aria-label="Move up">▲</button><button data-gmv="1:${S.groups.indexOf(g)}" aria-label="Move down">▼</button><button data-grn="${S.groups.indexOf(g)}" aria-label="Rename">✎</button></span>`:`<span class="c">${all.filter(t=>DN(t.st)).length} of ${all.length} done</span>`}`}</div>${[...l].sort((a,b)=>(DN(a.st))-(DN(b.st))).map(taskItem).join("")}</section>`;}).join(""):`<div class="grp empty">No tasks here</div>`;
     if(canEdit)body+=adding?`<div class="adf"><b>New task</b><label class="ed"><span style="font-size:12.5px;color:#6a6277">Task</span><input class="fld" id="nt-n" placeholder="Task name"></label>
       <div class="row"><select class="ssel" id="nt-g">${S.groups.map(g=>`<option ${g==="Ad-hoc"?"selected":""}>${esc(g)}</option>`).join("")}</select><input class="fld" id="nt-d" placeholder="Due, e.g. 30 Dec"></div>
       <select class="ssel" id="nt-s">${TST.map(s=>`<option>${s}</option>`).join("")}</select>
@@ -252,6 +253,12 @@ function draw(){
 let adding=false,chpw=false;
 const scr=document.getElementById("scr");
 scr.addEventListener("click",e=>{
+  const gm=e.target.closest("[data-gmv]");if(gm){const [dir,ix]=gm.dataset.gmv.split(":").map(Number),g=S.groups[ix],vis=S.groups.filter(x=>S.tasks.some(t=>t.g===x)),p=vis.indexOf(g),tg=vis[p+dir];
+    if(tg){const j=S.groups.indexOf(tg);S.groups[ix]=tg;S.groups[j]=g;changed();}return;}
+  const gr=e.target.closest("[data-grn]");if(gr){rn=S.groups[+gr.dataset.grn];draw();const x=document.getElementById("rn-in");if(x){x.focus();x.select();}return;}
+  if(e.target.closest("[data-rns]")){const old=rn,v=document.getElementById("rn-in").value.trim();rn=null;
+    if(v&&v!==old&&!S.groups.includes(v)){S.groups[S.groups.indexOf(old)]=v;S.tasks.forEach(t=>{if(t.g===old)t.g=v;});S.gicon=S.gicon||{};S.gicon[v]=GI[old]||S.gicon[old]||["list","#4F008C"];delete S.gicon[old];changed();}
+    else{if(v&&v!==old)toast("A group with this name already exists");draw();}return;}
   const q=s=>e.target.closest(s);
   if(q("[data-pw]")){const v=document.getElementById("pw-in").value.trim();if(v&&BOX)tryPass(v).then(ok=>{if(ok&&EDIT&&localStorage.getItem(KEY))unlock();});return;}
   if(q("[data-chpw]")){chpw=!chpw;draw();return;}
@@ -279,10 +286,12 @@ function apply(el){
   else if(el.dataset.c){const c=S.cos[+el.dataset.c];if(el.dataset.i!==undefined)c.items[+el.dataset.i].st=el.value;else c[el.dataset.f]=el.value.trim();}
   else if(el.dataset.b){const b=S.bud[+el.dataset.b];b[el.dataset.f]=el.dataset.f==="note"?el.value.trim():el.value;}
   else return;
-  markDirty();
+  changed();
 }
+function changed(){markDirty();}
 scr.addEventListener("change",e=>{if(canEdit&&!e.target.id)apply(e.target);});
 scr.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw-in"){scr.querySelector("[data-pw]").click();return;}if(e.key==="Enter"&&e.target.id&&e.target.id.startsWith("np-")){e.preventDefault();scr.querySelector(`[data-adp="${e.target.id.slice(3)}"]`).click();}});
+scr.addEventListener("keyup",e=>{if(e.key==="Enter"&&e.target.id==="rn-in")scr.querySelector("[data-rns]").click();});
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600);}
 /* ---- GitHub storage: anyone can view; the owner edits from tracker/#edit with a GitHub key ---- */
 const REPO="GWF-DesignHub/group-workforce",FILE="tracker/data.json",API=`https://api.github.com/repos/${REPO}/contents/${FILE}`,KEY="gwf-tracker-key";
