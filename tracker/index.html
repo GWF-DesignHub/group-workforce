@@ -236,7 +236,7 @@ function draw(){
     body+=`</div>`;
   }else if(tab===1)body+=`<div class="pad" style="padding-top:12px">${S.cos.map(coItem).join("")}</div>`;
   else body+=`<div class="pad" style="padding-top:12px">${(S.bud||[]).map(buItem).join("")}</div>`;
-  if(EDIT&&canEdit)body+=`<div class="own">You can edit · <button data-chpw>Change password</button> · <button data-lock>Lock this phone</button></div>${chpw?`<div class="unl"><b>New password</b><p>At least 8 characters. Everyone who opens the link will need the new one.</p><input class="fld" id="np1" type="password" autocomplete="new-password" placeholder="New password"><input class="fld" id="np2" type="password" autocomplete="new-password" placeholder="Type it again"><div class="adp"><button class="btn ghost" data-chpw>Cancel</button><button class="btn" data-setpw>Save password</button></div></div>`:""}`;
+  if(EDIT&&canEdit)body+=`<div class="own">You can edit · <button data-chpw>Change password</button> · <button data-lock>Lock this phone</button></div>${chpw?`<div class="unl"><b>New password</b><p>At least 6 characters. Everyone who opens the link will need the new one.</p><input class="fld" id="np1" type="password" autocomplete="new-password" placeholder="New password"><input class="fld" id="np2" type="password" autocomplete="new-password" placeholder="Type it again"><div class="adp"><button class="btn ghost" data-chpw>Cancel</button><button class="btn" data-setpw>Save password</button></div></div>`:""}`;
   const unl=EDIT&&!canEdit?`<div class="unl"><b>Unlock editing</b><p>Paste your GitHub key once. It stays on this phone only.</p><input class="fld" id="k-in" type="password" autocomplete="off" placeholder="github_pat_…"><button class="btn" data-unl>Unlock</button></div>`:"";
   if(unl)body=body.replace(/(<\/div>)/,"$1"+unl);
   const sv=canEdit&&(dirty||saving)?`<div class="svb"><button data-save ${saving?"disabled":""}>${saving?"Saving…":"Save changes"}</button></div>`:"";
@@ -250,7 +250,7 @@ scr.addEventListener("click",e=>{
   if(q("[data-pw]")){const v=document.getElementById("pw-in").value.trim();if(v&&BOX)tryPass(v).then(ok=>{if(ok&&EDIT&&localStorage.getItem(KEY))unlock();});return;}
   if(q("[data-chpw]")){chpw=!chpw;draw();return;}
   if(q("[data-setpw]")){const a=document.getElementById("np1").value,b=document.getElementById("np2").value;
-    if(a.length<8){toast("Use at least 8 characters");return;}if(a!==b){toast("The two passwords don't match");return;}
+    if(a.length<6){toast("Use at least 6 characters");return;}if(a!==b){toast("The two passwords don't match");return;}
     (async()=>{const oS=SALT,oK=CK;SALT=crypto.getRandomValues(new Uint8Array(16));CK=await dkey(a,SALT);
       const ok=await save();if(ok){localStorage.setItem(PWK,a);chpw=false;draw();toast("Password changed. Send the new one to your team");}else{SALT=oS;CK=oK;}})();return;}
   if(q("[data-save]")){save();return;}
