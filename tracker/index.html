@@ -179,7 +179,7 @@ function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit?"":"disabled";
   if(b.ex)return `<div class="co"><div class="rb"><span class="gi" style="--c:#8a8494">${I("building")}</span><span class="nm"><b>${esc(b.name)}</b><span>Excluded from scope</span></span></div></div>`;
   const ok=BIT.filter(x=>b[x[0]]==="Received"||b[x[0]]==="Not needed").length,pct=Math.round(ok/3*100);
   return `<div class="co it ${o?"open":""}" data-k="${k}"><button class="rb" aria-expanded="${o}"><span class="ring" style="--p:${pct}"><b>${ok}/3</b></span>
-   <span class="nm"><b>${esc(b.name)}</b><span>${BIT.map(x=>x[1].replace(/^20\d\d /,"").replace(/^./,c=>c.toUpperCase())+" "+(b[x[0]]==="Received"?"✓":b[x[0]].toLowerCase())).join(" · ")}</span><span class="ws6 w3" aria-hidden="true">${BIT.map(x=>`<i style="--c:${C[b[x[0]]]}"></i>`).join("")}</span>${b.note?`<em class="bn2">${esc(b.note)}</em>`:""}</span>${I("chev","i chev")}</button>
+   <span class="nm"><b>${esc(b.name)}</b><span>${ok} of 3 items received</span><span class="ws6 w3" aria-hidden="true">${BIT.map(x=>`<i style="--c:${C[b[x[0]]]}"></i>`).join("")}</span></span>${I("chev","i chev")}</button>
    <div class="dt"><div>${BIT.map(x=>`<div class="iw"><span>${x[1]}</span><select class="ssel" data-b="${bi}" data-f="${x[0]}" aria-label="${x[1]} status" ${dis}>${x[2].map(s=>`<option ${s===b[x[0]]?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")}</div>
     <div class="ed" style="margin-top:10px"><label>Note<textarea class="fld" data-b="${bi}" data-f="note" ${dis}>${esc(b.note)}</textarea></label></div></div></div>`;}
 let tab=0,f=0;const open=new Set();
