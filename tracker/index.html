@@ -137,6 +137,7 @@ textarea.fld{resize:vertical;min-height:60px}
 .grp .it .pill{font-size:11.5px;font-weight:600}
 .gh{border:0;padding:14px 14px 6px}.gh b{font-size:19px;font-weight:800}.grp .it{position:relative;border:0!important}.grp .it>.rb{padding-left:44px;min-height:50px}.grp .it::before{content:"";position:absolute;left:30px;top:0;bottom:0;border-left:2px solid #e3dcef}.grp .it:last-child::before{bottom:auto;height:28px}.grp .it>.rb .dot{position:absolute;left:25px;top:22px;width:12px;height:12px;border:2px solid #fff}.grp{padding-bottom:6px}.grp .it .dt{padding-left:44px}
 .gct{display:flex;gap:4px;margin-left:auto}.gct button{width:34px;height:34px;border-radius:10px;border:1px solid #e5e5ea;background:#fff;color:#4F008C;font-size:14px;cursor:pointer}
+.psel{position:relative;cursor:pointer;padding-right:7px}.psel .car{font-style:normal;font-size:10px;margin-left:2px;opacity:.7}.pov{position:absolute;inset:-6px;opacity:0;font-size:16px;cursor:pointer;width:calc(100% + 12px)}
 .it.dn>.rb{opacity:.45}.it.dn.open>.rb{opacity:.7}
 </style>
 <style>
@@ -178,6 +179,7 @@ const IST=["Received","Partially received","Pending","Needs adjustment","Needs c
 const BST=["Received","Pending","Not submitted"],HST=["Received","Not needed","Pending","Not submitted"];
 const BIT=[["fc","2026 forecast",BST],["bg","2027 budget",BST],["hp","2027 hiring plan",HST]];
 const WSN=["Business plan","Structure","Mandate","Structure changes","Employee mapping","Workload volume"];
+const canSt=()=>canEdit||canTeam;
 const pill=s=>`<span class="pill" style="--c:${C[s]||"#8A8494"}">${esc(s)}</span>`;
 const now=new Date(),TD=new Date(now.getFullYear(),now.getMonth(),now.getDate());
 const MON={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
@@ -205,15 +207,14 @@ function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit||canTeam?"":"disa
     <div class="ed" style="margin-top:10px"><label>Note<textarea class="fld" data-b="${bi}" data-f="note" placeholder="-" ${dis}>${esc(b.note)}</textarea></label></div></div></div>`;}
 let tab=0,f=0,rn=null;const open=new Set();
 function stamp(){const d=new Date(S.updated||Date.now());return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
-function taskItem(t){const pts=t.pts||[],dn=pts.filter(p=>p.done).length,k=t.id,o=open.has(k),dis=canEdit?"":"disabled",tdis=canEdit||canTeam?"":"disabled",ex=canEdit||canTeam||pts.length;
-  return `<div class="it ${o?"open":""} ${DN(t.st)?"dn":""}" data-k="${k}"><button class="rb" aria-expanded="${o}" ${ex?"":"data-nx"}><span class="dot" style="--c:${C[t.st]}"></span>
-   <span class="nm"><b>${esc(t.n)}</b><span>${when(t)}</span></span>${pill(t.st)}${ex?I("chev","i chev"):`<span style="width:18px;flex:none"></span>`}</button>
+function taskItem(t){const pts=t.pts||[],dn=pts.filter(p=>p.done).length,k=t.id,o=open.has(k),dis=canEdit?"":"disabled",tdis=canEdit||canTeam?"":"disabled",ex=canEdit||pts.length;
+  return `<div class="it ${o?"open":""} ${DN(t.st)?"dn":""}" data-k="${k}"><div class="rb" role="button" tabindex="0" aria-expanded="${o}" ${ex?"":"data-nx"}><span class="dot" style="--c:${C[t.st]}"></span>
+   <span class="nm"><b>${esc(t.n)}</b><span>${when(t)}</span></span>${canSt()?`<label class="pill psel" style="--c:${C[t.st]||"#8A8494"}">${esc(t.st)}<i class="car">▾</i><select class="pov" data-t="${k}" data-f="st" aria-label="Change status">${(isAp(t)?AST:TST).map(s=>`<option ${s===t.st?"selected":""}>${s}</option>`).join("")}</select></label>`:pill(t.st)}${ex?I("chev","i chev"):`<span style="width:18px;flex:none"></span>`}</div>
    <div class="dt">${canEdit?`<div class="ed">
     ${canEdit?`<label>Task<input class="fld" data-t="${k}" data-f="n" value="${esc(t.n)}"></label><label>Group<select class="ssel" data-t="${k}" data-f="g">${S.groups.map(g=>`<option ${g===t.g?"selected":""}>${esc(g)}</option>`).join("")}</select></label>`:""}
     <label>Status<select class="ssel" data-t="${k}" data-f="st" ${dis}>${(isAp(t)?AST:TST).map(s=>`<option ${s===t.st?"selected":""}>${s}</option>`).join("")}</select></label>
     <label>Due date<input class="fld" data-t="${k}" data-f="due" value="${esc(t.due)}" placeholder="e.g. 30 Dec" ${dis}></label>
     <label>Action<textarea class="fld" data-t="${k}" data-f="note" placeholder="-" ${dis}>${esc(t.note)}</textarea></label></div>`:""}
-    ${!canEdit&&canTeam?`<div class="ed"><label>Status<select class="ssel" data-t="${k}" data-f="st">${(isAp(t)?AST:TST).map(s=>`<option ${s===t.st?"selected":""}>${s}</option>`).join("")}</select></label></div>`:""}
     ${pts.length?`<div class="ck"><div style="font-weight:600;padding-top:6px">Details ${dn} of ${pts.length} done</div><div class="prog"><i style="width:${dn/pts.length*100}%"></i></div>
       ${pts.map((p,j)=>`<div class="ptr"><label class="${p.done?"y":""}"><input type="checkbox" data-t="${k}" data-p="${j}" ${p.done?"checked":""} ${tdis}><span>${esc(p.t)}</span>${p.due?`<small>${esc(p.due)}</small>`:""}</label>${canEdit?`<button class="xb" data-rmp="${k}:${j}" aria-label="Remove detail">×</button>`:""}</div>`).join("")}</div>`:""}
     ${canEdit?`<div class="adp"><input class="fld" id="np-${k}" placeholder="Add a detail"><button class="btn ghost" data-adp="${k}">Add</button></div><div style="margin-top:12px"><button class="btn red" data-del="${k}">Delete task</button></div>`:""}
@@ -282,6 +283,7 @@ scr.addEventListener("click",e=>{
   const del=q("[data-del]");if(del){const t=S.tasks.find(x=>x.id===del.dataset.del);if(t&&confirm(`Delete "${t.n}"?`)){S.tasks=S.tasks.filter(x=>x!==t);markDirty();}return;}
   const fl=e.target.closest("[data-fl]");if(fl){f=+fl.dataset.fl;draw();return;}
   const tb=e.target.closest("[data-tb]");if(tb){tab=+tb.dataset.tb;open.clear();draw();scr.scrollTop=0;return;}
+  if(e.target.closest(".psel"))return;
   const rb=e.target.closest(".it>.rb");if(rb&&!rb.hasAttribute("data-nx")){const it=rb.parentElement,k=it.dataset.k;open.has(k)?open.delete(k):open.add(k);it.classList.toggle("open");rb.setAttribute("aria-expanded",open.has(k));}
 });
 function apply(el){
@@ -298,6 +300,7 @@ function apply(el){
 function changed(){markDirty();}
 scr.addEventListener("change",e=>{if((canEdit||canTeam)&&!e.target.id)apply(e.target);});
 scr.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="pw-in"){scr.querySelector("[data-pw]").click();return;}if(e.key==="Enter"&&e.target.id&&e.target.id.startsWith("np-")){e.preventDefault();scr.querySelector(`[data-adp="${e.target.id.slice(3)}"]`).click();}});
+scr.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".it>.rb")){e.preventDefault();e.target.click();}});
 scr.addEventListener("keyup",e=>{if(e.key==="Enter"&&e.target.id==="rn-in")scr.querySelector("[data-rns]").click();});
 function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2600);}
 /* ---- GitHub storage: anyone can view; the owner edits from tracker/#edit with a GitHub key ---- */
