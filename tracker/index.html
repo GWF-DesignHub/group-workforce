@@ -207,7 +207,7 @@ function coStats(c){const one=c.items.length===1&&c.items[0].st==="No status rec
     else if(a.length===1&&a[0].st==="Partially received")s="Partially received";else if(r===0&&!a.some(i=>i.st==="Partially received"))s="Pending";else s="Partial";
     return {w,s,txt:s==="Partial"?`Partial ${r}/${a.length}`:s==="Pending"?"Not received":s};});
   return {R,A:ap.length,pct:ap.length?Math.round(R/ap.length*100):0,wss};}
-const f1=x=>Number(x).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1}),chg=(a,b)=>{const p=(b-a)/a*100;return (p>=0?"+":"−")+Math.abs(p).toFixed(1)+"%";};
+const f1=x=>Number(x).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:1}),chg=(a,b)=>{const p=(b-a)/a*100;return (p>=0?"+":"−")+Math.abs(p).toFixed(1)+"%";};
 function erpCard(n,a,b,tot){return `<div class="ep ${tot?"tot":""}"><div class="eh"><b>${esc(n)}</b><span class="ec">${chg(a,b)}</span></div><div class="ev"><div><small>2026 cost</small><b>${f1(a)}</b></div><div><small>2027 budget</small><b class="e27">${f1(b)}</b></div></div></div>`;}
 function erpItem(r){return erpCard(r.name,r.a,r.b,false);}
 function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit||canTeam?"":"disabled";
