@@ -147,6 +147,7 @@ textarea.fld{resize:vertical;min-height:60px}
 .ep .ec{margin-left:auto;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#f1edf6;color:#4F008C}
 .ep .ev{display:flex;gap:28px;margin-top:8px}.ep .ev small{display:block;font-size:12px;color:#6b6575}.ep .ev b{font-size:19px;font-weight:700}.ep .e27{color:#4F008C}
 .ep.tot{background:#1E0A3C;color:#fff}.ep.tot .ec{background:rgba(255,255,255,.15);color:#fff}.ep.tot small{color:#cfc6e0}.ep.tot .e27{color:#fff}
+.emn{font-size:.6em;font-weight:600;opacity:.6;margin-left:3px}
 .enote{font-size:12px;color:#8a8494;padding:2px 6px 10px}
 .it.dn>.rb{opacity:.45}.it.dn.open>.rb{opacity:.7}
 </style>
@@ -225,7 +226,7 @@ function coStats(c){const one=c.items.length===1&&c.items[0].st==="No status rec
     return {w,s,txt:s==="Partial"?`Partial ${r}/${a.length}`:s==="Pending"?"Not received":s};});
   return {R,A:ap.length,pct:ap.length?Math.round(R/ap.length*100):0,wss};}
 const f1=x=>Number(x).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:1}),chg=(a,b)=>{const p=(b-a)/a*100;return (p>=0?"+":"−")+Math.abs(p).toFixed(1)+"%";};
-function erpCard(n,a,b,tot){return `<div class="ep ${tot?"tot":""}"><div class="eh"><b>${esc(n)}</b><span class="ec">${chg(a,b)}</span></div><div class="ev"><div><small>2026 cost</small><b>${f1(a)}</b></div><div><small>2027 budget</small><b class="e27">${f1(b)}</b></div></div></div>`;}
+function erpCard(n,a0,b0,tot){const mn=x=>f1(x)+'<span class="emn">Mn</span>';return `<div class="ep ${tot?"tot":""}"><div class="eh"><b>${esc(n)}</b><span class="ec">${chg(a0,b0)}</span></div><div class="ev"><div><small>2026 cost</small><b>${mn(a0)}</b></div><div><small>2027 budget</small><b class="e27">${mn(b0)}</b></div></div></div>`;}
 function erpItem(r){return erpCard(r.name,r.a,r.b,false);}
 function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit||canTeam?"":"disabled";
   if(b.ex)return `<div class="co"><div class="rb"><span class="gi" style="--c:#8a8494">${I("building")}</span><span class="nm"><b>${esc(b.name)}</b><span>Excluded from scope</span></span></div></div>`;
