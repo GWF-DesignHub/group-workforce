@@ -242,10 +242,10 @@ function coItem(c,ci){const s=coStats(c),k="c"+ci,o=open.has(k),dis=canEdit||can
 const TB=[["Tasks","list","Team tasks"],["Right Size","target","Right Size"],["Budget and Hiring Plans","wallet","Budget and Hiring Plans"],["ERP Budget","building","ERP Budget"]];
 function draw(){
   const scr=document.getElementById("scr"),y=scr.scrollTop;
-  if(!ready){scr.innerHTML=`<div><div class="bn"><small>stc Group · Human Resources</small><h3>Group Workforce Tracker</h3><p>Private page</p></div>
+  if(!ready){scr.innerHTML=`<div><div class="bn"><small>stc Group · Strategic Workforce</small><h3>Group Workforce Tracker</h3><p>Private page</p></div>
    <div class="unl"><b>Enter password</b><p>Ask the Group Workforce team for the password. You enter it once on this phone.</p>
    <input class="fld" id="pw-in" type="password" autocomplete="off" placeholder="Password"><button class="btn" data-pw>Open</button></div></div>`;return;}
-  let body=`<div class="bn"><small>stc Group · Human Resources</small><h3>Group Workforce Tracker</h3><p>Updated ${stamp()}</p><div class="tabs">${TB.map((x,i)=>`<button data-tb="${i}" class="${i===tab?"on":""}" aria-current="${i===tab}">${I(x[1])}${x[0]}</button>`).join("")}</div></div>`;
+  let body=`<div class="bn"><small>stc Group · Strategic Workforce</small><h3>Group Workforce Tracker</h3><p>Updated ${stamp()}</p><div class="tabs">${TB.map((x,i)=>`<button data-tb="${i}" class="${i===tab?"on":""}" aria-current="${i===tab}">${I(x[1])}${x[0]}</button>`).join("")}</div></div>`;
   if(tab===0){
     body+=`<div class="fch">${F.map((x,i)=>`<button data-fl="${i}" aria-pressed="${i===f}">${I(x[1])}${x[0]} ${S.tasks.filter(x[2]).length}</button>`).join("")}</div><div class="pad">`;
     const gs=S.groups.map(g=>[g,S.tasks.filter(t=>t.g===g&&F[f][2](t))]).filter(x=>x[1].length);
