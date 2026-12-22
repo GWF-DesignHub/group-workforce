@@ -163,6 +163,7 @@ textarea.fld{resize:vertical;min-height:60px}
 .xb{border:0;background:none;color:#b3aebb;font-size:20px;width:36px;height:36px;cursor:pointer;flex:none}
 .adp{display:flex;gap:8px;margin-top:6px}.adp .fld{flex:1}
 .own{font-size:12.5px;color:#6a6277;text-align:center;padding:4px 12px 0}.own button{border:0;background:none;color:#4F008C;font-weight:600;text-decoration:underline;cursor:pointer;font-size:12.5px}
+.bn .lo{position:absolute;top:14px;right:14px;z-index:2;height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:rgba(255,255,255,.85);font-size:12.5px;font-weight:600;cursor:pointer}
 </style>
 <style>.cv{position:relative;min-height:100%;height:100dvh;background:#1E0A3C;color:#fff;overflow:hidden;display:flex;flex-direction:column;padding:0 28px;text-align:center}
 .cr1{position:absolute;right:-150px;top:-90px;width:440px;height:440px;border-radius:50%;border:62px solid rgba(255,55,94,.28);border-top-color:rgba(255,55,94,.7);animation:cspin 18s linear infinite}
@@ -261,7 +262,7 @@ function draw(){
    scr.innerHTML=`<div class="cv"><div class="cr1"></div><div class="cr2"></div>
    <div class="cvt"><div class="ck2 rise">stc Group · Strategic Workforce</div><div class="ct rise" style="animation-delay:.15s">Group Workforce Tracker</div><div class="cl"></div>${u?`<div class="cu rise" style="animation-delay:.35s">Updated ${u}</div>`:""}</div>
    <form class="cf rise" style="animation-delay:.5s" onsubmit="return false"><div class="err">Wrong password, try again</div><input class="cin" id="pw-in" type="password" autocomplete="off" placeholder="Password"><button class="cgo" data-pw>Open</button></form></div>`;return;}
-  let body=`<div class="bn"><small>stc Group · Strategic Workforce</small><h3>Group Workforce Tracker</h3><p>Updated ${stamp()}</p><div class="tabs">${TB.map((x,i)=>`<button data-tb="${i}" class="${i===tab?"on":""}" aria-current="${i===tab}">${I(x[1])}${x[0]}</button>`).join("")}</div></div>`;
+  let body=`<div class="bn"><button class="lo" data-logout>Log out</button><small>stc Group · Strategic Workforce</small><h3>Group Workforce Tracker</h3><p>Updated ${stamp()}</p><div class="tabs">${TB.map((x,i)=>`<button data-tb="${i}" class="${i===tab?"on":""}" aria-current="${i===tab}">${I(x[1])}${x[0]}</button>`).join("")}</div></div>`;
   if(tab===0){
     body+=`<div class="fch">${F.map((x,i)=>`<button data-fl="${i}" aria-pressed="${i===f}">${I(x[1])}${x[0]} ${S.tasks.filter(x[2]).length}</button>`).join("")}</div><div class="pad">`;
     const gs=S.groups.map(g=>[g,S.tasks.filter(t=>t.g===g&&F[f][2](t))]).filter(x=>x[1].length);
@@ -300,6 +301,7 @@ scr.addEventListener("click",e=>{
   if(q("[data-team]")){tmc=!tmc;draw();return;}
   if(q("[data-tmon]")){const v=document.getElementById("tk-in").value.trim();if(!v.startsWith("github_pat_")){toast("Paste the key that starts with github_pat_");return;}S.tk=v;tmc=false;markDirty();toast("Now tap Save changes");return;}
   if(q("[data-tmoff]")){delete S.tk;tmc=false;markDirty();toast("Now tap Save changes");return;}
+  if(q("[data-logout]")){if(dirty&&!confirm("You have changes that aren't saved. Log out anyway?"))return;localStorage.removeItem(PWK);ready=false;canEdit=false;canTeam=false;dirty=false;OPS=[];S={groups:[],tasks:[],cos:[],bud:[]};draw();return;}
   if(q("[data-save]")){save();return;}
   if(q("[data-unl]")){const v=document.getElementById("k-in").value;if(v.trim())unlock(v);return;}
   if(q("[data-lock]")){if(dirty&&!confirm("You have changes that aren't saved. Lock anyway?"))return;localStorage.removeItem(KEY);localStorage.removeItem(PWK);canEdit=false;dirty=false;ready=false;S={groups:[],tasks:[],cos:[],bud:[]};draw();toast("Locked");return;}
