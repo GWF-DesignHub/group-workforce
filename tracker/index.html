@@ -142,6 +142,11 @@ textarea.fld{resize:vertical;min-height:60px}
 .bn .tabs{display:flex;gap:8px;overflow-x:auto;margin:12px -18px 0;padding:0 18px 2px;position:relative;z-index:1;scrollbar-width:none}.bn .tabs::-webkit-scrollbar{display:none}
 .bn .tabs button{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
 .bn .tabs button svg{width:16px;height:16px}.bn .tabs button.on{background:#fff;color:#1E0A3C}.bn .tabs button.on svg{color:#FF375E}
+.ep{background:#fff;border-radius:16px;padding:14px 16px;margin-bottom:10px}.ep .eh{display:flex;align-items:center}.ep .eh b{font-size:16px}
+.ep .ec{margin-left:auto;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:#f1edf6;color:#4F008C}
+.ep .ev{display:flex;gap:28px;margin-top:8px}.ep .ev small{display:block;font-size:12px;color:#6b6575}.ep .ev b{font-size:19px;font-weight:700}.ep .e27{color:#4F008C}
+.ep.tot{background:#1E0A3C;color:#fff}.ep.tot .ec{background:rgba(255,255,255,.15);color:#fff}.ep.tot small{color:#cfc6e0}.ep.tot .e27{color:#fff}
+.enote{font-size:12px;color:#8a8494;padding:2px 6px 10px}
 .it.dn>.rb{opacity:.45}.it.dn.open>.rb{opacity:.7}
 </style>
 <style>
@@ -202,7 +207,9 @@ function coStats(c){const one=c.items.length===1&&c.items[0].st==="No status rec
     else if(a.length===1&&a[0].st==="Partially received")s="Partially received";else if(r===0&&!a.some(i=>i.st==="Partially received"))s="Pending";else s="Partial";
     return {w,s,txt:s==="Partial"?`Partial ${r}/${a.length}`:s==="Pending"?"Not received":s};});
   return {R,A:ap.length,pct:ap.length?Math.round(R/ap.length*100):0,wss};}
-function erpItem(r){return `<div class="co"><div class="rb"><span class="gi" style="--c:#4F008C">${I("building")}</span><span class="nm"><b>${esc(r.name)}</b><span>${esc(r.st||"")}</span></span></div></div>`;}
+const f1=x=>Number(x).toLocaleString("en-US",{minimumFractionDigits:1,maximumFractionDigits:1}),chg=(a,b)=>{const p=(b-a)/a*100;return (p>=0?"+":"−")+Math.abs(p).toFixed(1)+"%";};
+function erpCard(n,a,b,tot){return `<div class="ep ${tot?"tot":""}"><div class="eh"><b>${esc(n)}</b><span class="ec">${chg(a,b)}</span></div><div class="ev"><div><small>2026 cost</small><b>${f1(a)}</b></div><div><small>2027 budget</small><b class="e27">${f1(b)}</b></div></div></div>`;}
+function erpItem(r){return erpCard(r.name,r.a,r.b,false);}
 function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit||canTeam?"":"disabled";
   if(b.ex)return `<div class="co"><div class="rb"><span class="gi" style="--c:#8a8494">${I("building")}</span><span class="nm"><b>${esc(b.name)}</b><span>Excluded from scope</span></span></div></div>`;
   const ap=BIT.filter(x=>b[x[0]]!=="Not needed"),ok=ap.filter(x=>b[x[0]]==="Received").length,n=ap.length,pct=n?Math.round(ok/n*100):0;
@@ -250,7 +257,7 @@ function draw(){
     body+=`</div>`;
   }else if(tab===1)body+=`<div class="pad" style="padding-top:12px">${S.cos.map(coItem).join("")}</div>`;
   else if(tab===2)body+=`<div class="pad" style="padding-top:12px">${(S.bud||[]).map(buItem).join("")}</div>`;
-  else body+=`<div class="pad" style="padding-top:12px">${(S.erp||[]).length?S.erp.map(erpItem).join(""):`<div class="grp empty">ERP budget will show here once it is added</div>`}</div>`;
+  else body+=`<div class="pad" style="padding-top:12px">${(S.erp||[]).length?S.erp.map(erpItem).join("")+(S.erpTotal?erpCard("Total",S.erpTotal.a,S.erpTotal.b,true):"")+`<div class="enote">SAR Mn${S.erpTotal&&S.erpTotal.note?" · "+esc(S.erpTotal.note):""}</div>`:`<div class="grp empty">ERP budget will show here once it is added</div>`}</div>`;
   if(EDIT&&canEdit)body+=`<div class="own">You can edit · <button data-chpw>Change password</button> · <button data-team>Team editing: ${S.tk?"On":"Off"}</button> · <button data-lock>Lock this phone</button></div>${tmc?`<div class="unl"><b>Team editing</b><p>${S.tk?"Anyone with the password can tick details and change task statuses. Turn it off to make the link view-only again.":"Paste the Tracker team key. Then anyone with the password can tick details and change task statuses."}</p>${S.tk?`<div class="adp"><button class="btn ghost" data-team>Close</button><button class="btn red" data-tmoff>Turn off</button></div>`:`<input class="fld" id="tk-in" type="password" autocomplete="off" placeholder="github_pat_…"><div class="adp"><button class="btn ghost" data-team>Cancel</button><button class="btn" data-tmon>Turn on</button></div>`}</div>`:""}${chpw?`<div class="unl"><b>New password</b><p>At least 6 characters. Everyone who opens the link will need the new one.</p><input class="fld" id="np1" type="password" autocomplete="new-password" placeholder="New password"><input class="fld" id="np2" type="password" autocomplete="new-password" placeholder="Type it again"><div class="adp"><button class="btn ghost" data-chpw>Cancel</button><button class="btn" data-setpw>Save password</button></div></div>`:""}`;
   const unl=EDIT&&!canEdit?`<div class="unl"><b>Unlock editing</b><p>Paste your GitHub key once. It stays on this phone only.</p><input class="fld" id="k-in" type="password" autocomplete="off" placeholder="github_pat_…"><button class="btn" data-unl>Unlock</button></div>`:"";
   if(unl)body=body.replace(/(<\/div>)/,"$1"+unl);
