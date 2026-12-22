@@ -164,6 +164,21 @@ textarea.fld{resize:vertical;min-height:60px}
 .adp{display:flex;gap:8px;margin-top:6px}.adp .fld{flex:1}
 .own{font-size:12.5px;color:#6a6277;text-align:center;padding:4px 12px 0}.own button{border:0;background:none;color:#4F008C;font-weight:600;text-decoration:underline;cursor:pointer;font-size:12.5px}
 </style>
+<style>.cv{position:relative;min-height:100%;height:100dvh;background:#1E0A3C;color:#fff;overflow:hidden;display:flex;flex-direction:column;padding:0 28px;text-align:center}
+.cr1{position:absolute;right:-150px;top:-90px;width:440px;height:440px;border-radius:50%;border:62px solid rgba(255,55,94,.28);border-top-color:rgba(255,55,94,.7);animation:cspin 18s linear infinite}
+.cr2{position:absolute;left:-60px;bottom:120px;width:240px;height:240px;border-radius:50%;background:rgba(255,255,255,.05);animation:cfl 7s ease-in-out infinite}
+@keyframes cspin{to{transform:rotate(360deg)}}@keyframes cfl{50%{transform:translateY(-14px)}}
+.cvt{position:relative;margin:auto 0;padding-top:40px;display:flex;flex-direction:column;align-items:center}
+.ck2{font-size:14px;opacity:.75}.ct{font-size:40px;font-weight:800;line-height:1.08;margin-top:12px;letter-spacing:-.02em;max-width:300px}
+.cl{width:0;height:5px;background:#FF375E;border-radius:3px;margin-top:20px;animation:cgrow 1s .6s forwards}@keyframes cgrow{to{width:56px}}
+.cu{margin-top:14px;font-size:12px;opacity:.6}
+.cf{position:relative;margin-bottom:max(48px,env(safe-area-inset-bottom));width:100%}
+.cin{width:100%;height:54px;border-radius:16px;font-size:16px;padding:0 16px;margin-bottom:10px;outline:0;border:0;background:rgba(255,255,255,.12);color:#fff;text-align:center}.cin::placeholder{color:rgba(255,255,255,.55)}
+.cgo{width:100%;height:54px;border-radius:16px;border:0;font-size:16px;font-weight:700;background:#fff;color:#1E0A3C;cursor:pointer}
+.cf .err{font-size:13px;height:18px;margin-bottom:8px;color:#ffb3c2;opacity:0;transition:opacity .2s}.cf .err.on{opacity:1}
+.shake{animation:csh .45s}@keyframes csh{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+.rise{opacity:0;transform:translateY(16px);animation:crise .8s cubic-bezier(.2,.8,.2,1) forwards}@keyframes crise{to{opacity:1;transform:none}}
+</style>
 <main class="stage"><div class="phone"><div class="scr" id="scr"></div></div></main>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="application/json" id="seed">{"groups":[],"tasks":[],"cos":[],"bud":[]}</script>
@@ -242,9 +257,10 @@ function coItem(c,ci){const s=coStats(c),k="c"+ci,o=open.has(k),dis=canEdit||can
 const TB=[["Tasks","list","Team tasks"],["Right Size","target","Right Size"],["Budget and Hiring Plans","wallet","Budget and Hiring Plans"],["ERP Budget","building","ERP Budget"]];
 function draw(){
   const scr=document.getElementById("scr"),y=scr.scrollTop;
-  if(!ready){scr.innerHTML=`<div><div class="bn"><small>stc Group · Strategic Workforce</small><h3>Group Workforce Tracker</h3><p>Private page</p></div>
-   <div class="unl"><b>Enter password</b><p>Ask the Group Workforce team for the password. You enter it once on this phone.</p>
-   <input class="fld" id="pw-in" type="password" autocomplete="off" placeholder="Password"><button class="btn" data-pw>Open</button></div></div>`;return;}
+  if(!ready){const u=BOX&&BOX.u?new Date(BOX.u).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
+   scr.innerHTML=`<div class="cv"><div class="cr1"></div><div class="cr2"></div>
+   <div class="cvt"><div class="ck2 rise">stc Group · Strategic Workforce</div><div class="ct rise" style="animation-delay:.15s">Group Workforce Tracker</div><div class="cl"></div>${u?`<div class="cu rise" style="animation-delay:.35s">Updated ${u}</div>`:""}</div>
+   <form class="cf rise" style="animation-delay:.5s" onsubmit="return false"><div class="err">Wrong password, try again</div><input class="cin" id="pw-in" type="password" autocomplete="off" placeholder="Password"><button class="cgo" data-pw>Open</button></form></div>`;return;}
   let body=`<div class="bn"><small>stc Group · Strategic Workforce</small><h3>Group Workforce Tracker</h3><p>Updated ${stamp()}</p><div class="tabs">${TB.map((x,i)=>`<button data-tb="${i}" class="${i===tab?"on":""}" aria-current="${i===tab}">${I(x[1])}${x[0]}</button>`).join("")}</div></div>`;
   if(tab===0){
     body+=`<div class="fch">${F.map((x,i)=>`<button data-fl="${i}" aria-pressed="${i===f}">${I(x[1])}${x[0]} ${S.tasks.filter(x[2]).length}</button>`).join("")}</div><div class="pad">`;
@@ -324,9 +340,9 @@ const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),bu=a=>{let s="";for(let 
 const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
 async function dkey(pw,salt){const k=await crypto.subtle.importKey("raw",TE.encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"]);}
 async function openBox(box){const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub(box.iv)},CK,ub(box.ct));return JSON.parse(TD2.decode(pt));}
-async function sealBox(o){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},CK,TE.encode(JSON.stringify(o))));return {v:1,salt:bu(SALT),iv:bu(iv),ct:bu(ct)};}
+async function sealBox(o){const iv=crypto.getRandomValues(new Uint8Array(12));const ct=new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},CK,TE.encode(JSON.stringify(o))));return {v:1,u:o.updated||"",salt:bu(SALT),iv:bu(iv),ct:bu(ct)};}
 async function tryPass(pw,quiet){try{SALT=ub(BOX.salt);CK=await dkey(pw,SALT);S=await openBox(BOX);ready=true;canTeam=!!S.tk;localStorage.setItem(PWK,pw);draw();return true;}
-  catch(e){CK=null;localStorage.removeItem(PWK);if(!quiet)toast("Wrong password");draw();return false;}}
+  catch(e){CK=null;localStorage.removeItem(PWK);if(quiet){draw();return false;}const f=document.querySelector(".cf");if(f){f.querySelector(".err").classList.add("on");f.classList.remove("shake");void f.offsetWidth;f.classList.add("shake");const x=document.getElementById("pw-in");x&&x.select();}return false;}}
 async function gh(method,body,tok){const k=tok||localStorage.getItem(KEY);const r=await fetch(API+(method==="GET"?"?ref=main&t="+Date.now():""),{method,headers:{"Authorization":"Bearer "+k,"Accept":"application/vnd.github+json"},body:body?JSON.stringify(body):undefined,cache:"no-store"});return r;}
 async function unlock(k){if(k)localStorage.setItem(KEY,k.trim());
   try{const r=await gh("GET");if(r.status===401||r.status===403||r.status===404){localStorage.removeItem(KEY);canEdit=false;draw();toast("This key doesn't work. Check it and try again");return;}
@@ -359,7 +375,7 @@ window.addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.return
 draw();
 (async()=>{try{BOX=null;try{const r=await fetch(API+"?ref=main&t="+Date.now(),{headers:{"Accept":"application/vnd.github.raw+json"},cache:"no-store"});if(r.ok){const j=await r.json();if(j&&j.ct)BOX=j;}}catch(e){}
     if(!BOX){const r=await fetch("data.json?t="+Date.now(),{cache:"no-store"});BOX=await r.json();}}catch(e){toast("Couldn't load. Check your internet");return;}
-  const pw=localStorage.getItem(PWK);if(pw&&await tryPass(pw,true)&&EDIT&&localStorage.getItem(KEY))unlock();})();
+  const pw=localStorage.getItem(PWK);if(!pw)draw();if(pw&&await tryPass(pw,true)&&EDIT&&localStorage.getItem(KEY))unlock();})();
 }
 </script>
 </body>
