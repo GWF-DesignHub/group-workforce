@@ -199,9 +199,9 @@ const P={list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',ta
 const I=(n,c="i")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const GI={"Right Size":["target","#4F008C"],"Projects":["layers","#2A56C6"],"Monthly reporting":["cal","#0B7A8A"],"Year-end reporting":["calc","#C25A00"],"Workforce report":["file","#8A5CC9"],"Ad-hoc":["bolt","#FF375E"],"2027 Budget and Hiring Plans":["wallet","#0F9A62"]};
 const gi=g=>{const x=GI[g]||(S.gicon&&S.gicon[g])||["list","#4F008C"];return `<span class="gi" style="--c:${x[1]}">${I(x[0])}</span>`;};
-const C={"Received":"#0F9A62","Done":"#0F9A62","Pending":"#C98400","Not received":"#C98400","Partially received":"#2A56C6","Partial":"#2A56C6","In progress":"#C98400","Needs adjustment":"#C21E45","Needs escalation":"#C21E45","Needs confirmation":"#0B7A8A","Under validation":"#0B7A8A","Finalizing":"#8A5CC9","Delayed":"#C25A00","On hold":"#7A7486","Not started":"#B3AEBB","Not applicable":"#B3AEBB","Obtained":"#0F9A62","Not obtained":"#C98400","Not needed":"#B3AEBB","Not submitted":"#C21E45"};
+const C={"Received":"#0F9A62","Done":"#0F9A62","Pending":"#C98400","Not received":"#C98400","Partially received":"#2A56C6","Partial":"#2A56C6","In progress":"#C98400","Needs adjustment":"#C21E45","Needs escalation":"#C21E45","Needs confirmation":"#0B7A8A","Under validation":"#0B7A8A","Finalizing":"#8A5CC9","Delayed":"#C25A00","On hold":"#7A7486","Not started":"#B3AEBB","Not applicable":"#B3AEBB","Obtained":"#0F9A62","Needs manager approval":"#FF375E","Not obtained":"#C98400","Not needed":"#B3AEBB","Not submitted":"#C21E45"};
 const DN=s=>s==="Done"||s==="Obtained",AST=["Not obtained","Obtained"],isAp=t=>/endorse|approv|confirm/i.test(t.n);
-const TST=["Not started","In progress","Under validation","Finalizing","Delayed","Needs escalation","On hold","Done"];
+const TST=["Not started","In progress","Under validation","Finalizing","Needs manager approval","Delayed","Needs escalation","On hold","Done"];
 const IST=["Received","Partially received","Pending","Needs adjustment","Needs confirmation","Not applicable"];
 const BST=["Received","Pending","Not submitted"],HST=["Received","Not needed","Pending","Not submitted"];
 const BIT=[["fc","2026 forecast",BST],["bg","2027 budget",BST],["hp","2027 hiring plan",HST]];
@@ -217,7 +217,7 @@ const when=t=>{const n=days(t);if(!t.due)return "No date";if(DN(t.st)||n===null)
   if(n<0)return `<span class="late">${-n} days late · ${esc(t.due)}</span>`;if(n===0)return `<span class="late">Due today</span>`;return `Due ${esc(t.due)} · in ${n} day${n>1?"s":""}`;};
 const isLate=t=>{const n=days(t);return !DN(t.st)&&n!==null&&n<0;};
 const isProg=t=>["In progress","Under validation","Finalizing","Delayed","Needs escalation"].includes(t.st);
-const F=[["All","list",t=>1],["Past due","alert",isLate],["In progress","play",t=>t.st==="In progress"],["Finalizing","play",t=>t.st==="Finalizing"],["Under validation","play",t=>t.st==="Under validation"],["Delayed","alert",t=>t.st==="Delayed"],["Needs escalation","alert",t=>t.st==="Needs escalation"],["Not obtained","circle",t=>t.st==="Not obtained"],["Not started","circle",t=>t.st==="Not started"],["On hold","pause",t=>t.st==="On hold"],["Done","check",t=>DN(t.st)]];
+const F=[["All","list",t=>1],["Past due","alert",isLate],["In progress","play",t=>t.st==="In progress"],["Finalizing","play",t=>t.st==="Finalizing"],["Under validation","play",t=>t.st==="Under validation"],["Needs manager approval","alert",t=>t.st==="Needs manager approval"],["Delayed","alert",t=>t.st==="Delayed"],["Needs escalation","alert",t=>t.st==="Needs escalation"],["Not obtained","circle",t=>t.st==="Not obtained"],["Not started","circle",t=>t.st==="Not started"],["On hold","pause",t=>t.st==="On hold"],["Done","check",t=>DN(t.st)]];
 function coStats(c){const one=c.items.length===1&&c.items[0].st==="No status recorded";if(one)return {none:true};
   const ap=c.items.filter(i=>i.st!=="Not applicable"),R=ap.filter(i=>i.st==="Received").length;
   const wss=WSN.map(w=>{const it=c.items.filter(i=>i.ws===w),a=it.filter(i=>i.st!=="Not applicable"),r=a.filter(i=>i.st==="Received").length;let s;
