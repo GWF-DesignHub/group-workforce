@@ -149,6 +149,7 @@ textarea.fld{resize:vertical;min-height:60px}
 .ep.tot{background:#1E0A3C;color:#fff}.ep.tot .ec{background:rgba(255,255,255,.15);color:#fff}.ep.tot small{color:#cfc6e0}.ep.tot .e27{color:#fff}
 .emn{font-size:.6em;font-weight:600;opacity:.6;margin-left:3px}
 .enote{font-size:12px;color:#8a8494;padding:2px 6px 10px}
+.gh[data-gtg]{cursor:pointer}.gch{display:flex;margin-left:8px;color:#b3aebb;transition:transform .2s;transform:rotate(90deg)}.gch svg{width:18px;height:18px}.grp.gclz .gch{transform:none}.grp.gclz{padding-bottom:0}.grp.gclz .gh{padding-bottom:14px}
 .it.dn>.rb{opacity:.45}.it.dn.open>.rb{opacity:.7}
 </style>
 <style>
@@ -235,13 +236,13 @@ function buItem(b,bi){const k="b"+bi,o=open.has(k),dis=canEdit||canTeam?"":"disa
    <span class="nm"><b>${esc(b.name)}</b><span>${ok} of ${n} items received</span><span class="ws6 w3" aria-hidden="true">${BIT.map(x=>`<i style="--c:${C[b[x[0]]]}"></i>`).join("")}</span></span>${I("chev","i chev")}</button>
    <div class="dt"><div>${BIT.map(x=>`<div class="iw"><span>${x[1]}</span><select class="ssel" data-b="${bi}" data-f="${x[0]}" aria-label="${x[1]} status" ${dis}>${x[2].map(s=>`<option ${s===b[x[0]]?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")}</div>
     <div class="ed" style="margin-top:10px"><label>Note<textarea class="fld" data-b="${bi}" data-f="note" placeholder="-" ${dis}>${esc(b.note)}</textarea></label></div></div></div>`;}
-let tab=0,f=0,rn=null;const open=new Set();
+let tab=0,f=0,rn=null;const gx=new Set();const gcl=g=>((S.gcol||[]).includes(g))!==gx.has(g);const open=new Set();
 function stamp(){const d=new Date(S.updated||Date.now());return d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});}
 function taskItem(t){const pts=(t.hd&&!canEdit)?[]:(t.pts||[]),dn=pts.filter(p=>p.done).length,k=t.id,o=open.has(k),dis=canEdit?"":"disabled",tdis=canEdit||canTeam?"":"disabled",ex=canEdit||pts.length;
   return `<div class="it ${o?"open":""} ${DN(t.st)?"dn":""}" data-k="${k}"><div class="rb" role="button" tabindex="0" aria-expanded="${o}" ${ex?"":"data-nx"}><span class="dot" style="--c:${C[t.st]}"></span>
    <span class="nm"><b>${esc(t.n)}</b><span>${when(t)}</span></span>${canSt()?`<label class="pill psel" style="--c:${C[t.st]||"#8A8494"}">${esc(t.st)}<i class="car">▾</i><select class="pov" data-t="${k}" data-f="st" aria-label="Change status">${(isAp(t)?AST:TST).map(s=>`<option ${s===t.st?"selected":""}>${s}</option>`).join("")}</select></label>`:pill(t.st)}${ex?I("chev","i chev"):`<span style="width:18px;flex:none"></span>`}</div>
    <div class="dt">${canEdit?`<div class="ed">
-    ${canEdit?`<label>Task<input class="fld" data-t="${k}" data-f="n" value="${esc(t.n)}"></label><label>Group<select class="ssel" data-t="${k}" data-f="g">${S.groups.map(g=>`<option ${g===t.g?"selected":""}>${esc(g)}</option>`).join("")}</select></label>${(t.pts||[]).length?`<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#1d1230"><input type="checkbox" data-t="${k}" data-f="hd" ${t.hd?"":"checked"} style="width:22px;height:22px;accent-color:#4F008C">Show details on the WhatsApp link</label>`:""}`:""}
+    ${canEdit?`<label>Task<input class="fld" data-t="${k}" data-f="n" value="${esc(t.n)}"></label><div class="adp" style="margin:0"><button class="btn ghost" data-tmv="-1:${k}">▲ Move up</button><button class="btn ghost" data-tmv="1:${k}">▼ Move down</button></div><label>Group<select class="ssel" data-t="${k}" data-f="g">${S.groups.map(g=>`<option ${g===t.g?"selected":""}>${esc(g)}</option>`).join("")}</select></label>${(t.pts||[]).length?`<label style="display:flex;align-items:center;gap:8px;font-size:14px;color:#1d1230"><input type="checkbox" data-t="${k}" data-f="hd" ${t.hd?"":"checked"} style="width:22px;height:22px;accent-color:#4F008C">Show details on the WhatsApp link</label>`:""}`:""}
     <label>Status<select class="ssel" data-t="${k}" data-f="st" ${dis}>${(isAp(t)?AST:TST).map(s=>`<option ${s===t.st?"selected":""}>${s}</option>`).join("")}</select></label>
     <label>Due date<input class="fld" data-t="${k}" data-f="due" value="${esc(t.due)}" placeholder="e.g. 30 Dec" ${dis}></label>
     <label>Action<textarea class="fld" data-t="${k}" data-f="note" placeholder="-" ${dis}>${esc(t.note)}</textarea></label></div>`:""}
@@ -268,7 +269,7 @@ function draw(){
   if(tab===0){
     const fc=F.map((x,i)=>[x,i,S.tasks.filter(x[2]).length]);body+=`<div class="fch">${[...fc.filter(c=>c[2]||c[1]===0||c[1]===f),...fc.filter(c=>!c[2]&&c[1]!==0&&c[1]!==f)].map(([x,i,n])=>`<button data-fl="${i}" aria-pressed="${i===f}" ${n||i===0||i===f?"":"disabled"}>${I(x[1])}${x[0]} ${n}</button>`).join("")}</div><div class="pad">`;
     const gs=S.groups.map(g=>[g,S.tasks.filter(t=>t.g===g&&F[f][2](t))]).filter(x=>x[1].length);
-    body+=gs.length?gs.map(([g,l])=>{const all=S.tasks.filter(t=>t.g===g);return `<section class="grp"><div class="gh">${gi(g)}${canEdit&&rn===g?`<input class="fld" id="rn-in" value="${esc(g)}" style="flex:1"><button class="btn" data-rns>Save</button>`:`<b>${esc(g)}</b>${canEdit?`<span class="gct"><button data-gmv="-1:${S.groups.indexOf(g)}" aria-label="Move up">▲</button><button data-gmv="1:${S.groups.indexOf(g)}" aria-label="Move down">▼</button><button data-grn="${S.groups.indexOf(g)}" aria-label="Rename">✎</button></span>`:`<span class="c">${all.filter(t=>DN(t.st)).length} of ${all.length} done</span>`}`}</div>${[...l].sort((a,b)=>(DN(a.st))-(DN(b.st))).map(taskItem).join("")}</section>`;}).join(""):`<div class="grp empty">No tasks here</div>`;
+    body+=gs.length?gs.map(([g,l])=>{const all=S.tasks.filter(t=>t.g===g);const cl=f===0&&gcl(g);return `<section class="grp ${cl?"gclz":""}"><div class="gh" data-gtg="${S.groups.indexOf(g)}">${gi(g)}${canEdit&&rn===g?`<input class="fld" id="rn-in" value="${esc(g)}" style="flex:1"><button class="btn" data-rns>Save</button>`:`<b>${esc(g)}</b>${canEdit?`<span class="gct"><button data-gmv="-1:${S.groups.indexOf(g)}" aria-label="Move up">▲</button><button data-gmv="1:${S.groups.indexOf(g)}" aria-label="Move down">▼</button><button data-grn="${S.groups.indexOf(g)}" aria-label="Rename">✎</button></span>`:`<span class="c">${all.filter(t=>DN(t.st)).length} of ${all.length} done</span>`}`}${f===0?`<span class="gch">${I("chev","i")}</span>`:""}</div>${cl?"":[...l].sort((a,b)=>(DN(a.st))-(DN(b.st))).map(taskItem).join("")}</section>`;}).join(""):`<div class="grp empty">No tasks here</div>`;
     if(canEdit)body+=adding?`<div class="adf"><b>New task</b><label class="ed"><span style="font-size:12.5px;color:#6a6277">Task</span><input class="fld" id="nt-n" placeholder="Task name"></label>
       <div class="row"><select class="ssel" id="nt-g">${S.groups.map(g=>`<option ${g==="Ad-hoc"?"selected":""}>${esc(g)}</option>`).join("")}</select><input class="fld" id="nt-d" placeholder="Due, e.g. 30 Dec"></div>
       <select class="ssel" id="nt-s">${TST.map(s=>`<option>${s}</option>`).join("")}</select>
@@ -291,8 +292,9 @@ scr.addEventListener("click",e=>{
     if(tg){const j=S.groups.indexOf(tg);S.groups[ix]=tg;S.groups[j]=g;changed();}return;}
   const gr=e.target.closest("[data-grn]");if(gr){rn=S.groups[+gr.dataset.grn];draw();const x=document.getElementById("rn-in");if(x){x.focus();x.select();}return;}
   if(e.target.closest("[data-rns]")){const old=rn,v=document.getElementById("rn-in").value.trim();rn=null;
-    if(v&&v!==old&&!S.groups.includes(v)){S.groups[S.groups.indexOf(old)]=v;S.tasks.forEach(t=>{if(t.g===old)t.g=v;});S.gicon=S.gicon||{};S.gicon[v]=GI[old]||S.gicon[old]||["list","#4F008C"];delete S.gicon[old];changed();}
+    if(v&&v!==old&&!S.groups.includes(v)){S.groups[S.groups.indexOf(old)]=v;S.tasks.forEach(t=>{if(t.g===old)t.g=v;});if(S.gcol){const q=S.gcol.indexOf(old);if(q>=0)S.gcol[q]=v;}S.gicon=S.gicon||{};S.gicon[v]=GI[old]||S.gicon[old]||["list","#4F008C"];delete S.gicon[old];changed();}
     else{if(v&&v!==old)toast("A group with this name already exists");draw();}return;}
+  const gt=e.target.closest("[data-gtg]");if(gt&&!e.target.closest("input,.gct,[data-rns]")){const g=S.groups[+gt.dataset.gtg];gx.has(g)?gx.delete(g):gx.add(g);draw();return;}
   const q=s=>e.target.closest(s);
   if(q("[data-pw]")){const v=document.getElementById("pw-in").value.trim();if(v&&BOX)tryPass(v).then(ok=>{if(ok&&EDIT&&localStorage.getItem(KEY))unlock();});return;}
   if(q("[data-chpw]")){chpw=!chpw;draw();return;}
@@ -307,6 +309,8 @@ scr.addEventListener("click",e=>{
   if(q("[data-save]")){save();return;}
   if(q("[data-unl]")){const v=document.getElementById("k-in").value;if(v.trim())unlock(v);return;}
   if(q("[data-lock]")){if(dirty&&!confirm("You have changes that aren't saved. Lock anyway?"))return;localStorage.removeItem(KEY);localStorage.removeItem(PWK);canEdit=false;dirty=false;ready=false;S={groups:[],tasks:[],cos:[],bud:[]};draw();toast("Locked");return;}
+  const tmv=q("[data-tmv]");if(tmv){const [dir,id]=tmv.dataset.tmv.split(":"),t=S.tasks.find(x=>x.id===id),L=S.tasks.filter(x=>x.g===t.g&&DN(x.st)===DN(t.st)),o=L[L.indexOf(t)+(+dir)];
+    if(o){const i=S.tasks.indexOf(t),j=S.tasks.indexOf(o);S.tasks[i]=o;S.tasks[j]=t;markDirty();}return;}
   if(q("[data-add]")){adding=true;draw();setTimeout(()=>{const n=document.getElementById("nt-n");n&&n.focus();},50);return;}
   const nt=q("[data-nt]");if(nt){if(nt.dataset.nt==="1"){const n=document.getElementById("nt-n").value.trim();if(!n){toast("Write the task name");return;}
       const id="t"+Date.now();S.tasks.push({id,g:document.getElementById("nt-g").value,n,due:document.getElementById("nt-d").value.trim(),st:document.getElementById("nt-s").value,note:"",pts:[]});open.add(id);f=0;}
